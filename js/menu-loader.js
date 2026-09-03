@@ -7,6 +7,24 @@ const menuContainer = document.getElementById("dynamicMenuContainer");
 
 // Cache state to track rendered page IDs
 let renderedPageIds = "";
+const legacyMenuImages = [
+    "images/menu/1_cover.JPG",
+    "images/menu/2_pizza_menu.JPG",
+    "images/menu/3_momos.JPG",
+    "images/menu/4_drinks.JPG",
+    "images/menu/5_desserts.JPG",
+    "images/menu/6_garlic_bread.JPG",
+    "images/menu/7_thank_you.JPG"
+];
+
+function applyLegacyFallback(image, page, index) {
+    const fallbackUrl = legacyMenuImages[index];
+    if (!fallbackUrl || image.dataset.legacyFallbackApplied === "true") return;
+
+    image.dataset.legacyFallbackApplied = "true";
+    image.src = fallbackUrl;
+    console.warn(`// Menu image unavailable for ${page.id}; using local fallback.`);
+}
 
 // Fast real-time listener without network-blocking preloads
 function listenForMenuUpdates() {
@@ -74,8 +92,10 @@ function listenForMenuUpdates() {
                 if (existingImg) {
                     if (existingImg.src !== page.url) {
                         existingImg.src = page.url;
+                        delete existingImg.dataset.legacyFallbackApplied;
                     }
                     existingImg.alt = page.title || `Menu Page ${friendlyIndex}`;
+                    existingImg.onerror = () => applyLegacyFallback(existingImg, page, index);
                     // ensure dataset fields are present for analytics
                     existingImg.dataset.page = existingImg.dataset.page || friendlyIndex;
                     existingImg.dataset.pageId = page.id;
@@ -86,6 +106,7 @@ function listenForMenuUpdates() {
                     newImg.className = "menu-image";
                     newImg.src = page.url;
                     newImg.alt = page.title || `Menu Page ${friendlyIndex}`;
+                    newImg.onerror = () => applyLegacyFallback(newImg, page, index);
                     // expose friendly index and raw id/title to client tracker
                     newImg.dataset.page = friendlyIndex;
                     newImg.dataset.pageId = page.id;
