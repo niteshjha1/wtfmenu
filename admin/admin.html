@@ -3,181 +3,255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WHT D FORK - Admin Panel</title>
+    <meta name="theme-color" content="#1e120d">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="../images/icon-192.png">
+    <title>Wht D Fork | Kitchen Studio Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/design-system.css">
     <link rel="stylesheet" href="../css/admin.css">
     <link rel="stylesheet" href="../css/moments.css">
     <script src="../site-config.js"></script>
 </head>
 <body>
+    <!-- Admin Loading Overlay -->
     <div id="adminLoader" class="admin-loader hidden" aria-live="polite" aria-busy="false">
         <div class="admin-loader-card">
             <img src="../media/animation/whtdfork_loading.svg" alt="Loading animation" />
             <p id="adminLoaderText">Loading...</p>
         </div>
     </div>
+
+    <!-- Mobile Sidebar Scrim -->
+    <div id="adminSidebarScrim" class="admin-scrim"></div>
+
     <div class="admin-wrapper">
         <!-- Sidebar Navigation -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="adminSidebar">
             <div class="brand">
-                <h2>WHT D FORK</h2>
-                <span>CMS Admin</span>
+                <div class="brand-lockup">
+                    <img src="../images/logo.png" alt="Wht D Fork logo" class="brand-logo">
+                    <div>
+                        <h2>Wht D Fork</h2>
+                        <span>Kitchen Studio CMS</span>
+                    </div>
+                </div>
+                <button type="button" id="closeSidebarBtn" class="sidebar-close-btn" aria-label="Close sidebar">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
             </div>
-            
-            <nav class="nav-menu">
-                <button class="nav-item active" data-tab="admin-home">
-                    <span class="icon">🏠</span> Dashboard
+
+            <nav class="nav-menu" aria-label="Admin sections">
+                <p class="nav-group-label">Overview</p>
+                <button class="nav-item active" data-tab="admin-home" type="button">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                    <span>Dashboard</span>
                 </button>
-                <button class="nav-item" data-tab="menu-images">
-                    <span class="icon">🖼️</span> Menu Images
+
+                <p class="nav-group-label">Menu &amp; Storefront</p>
+                <button class="nav-item" data-tab="menu-images" type="button">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+                    <span>Menu Images</span>
                 </button>
-                <button class="nav-item" data-tab="today-offer">
-                    <span class="icon">🔥</span> Today's Offer
+                <button class="nav-item" data-tab="today-offer" type="button">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                    <span>Today’s Offer</span>
                 </button>
-                <button class="nav-item" data-tab="restaurant-info">
-                    <span class="icon">ℹ️</span> Restaurant Info
+                <button class="nav-item" data-tab="restaurant-info" type="button">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Restaurant Info</span>
                 </button>
-                <button class="nav-item" data-tab="moments">
-                    <span class="icon">⭐</span> Moments
+                <button class="nav-item" data-tab="opening-hours" type="button">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Opening Hours</span>
                 </button>
-                <button class="nav-item" data-tab="moments-media">
-                    <span class="icon">📂</span> Moments Media
+
+                <p class="nav-group-label">Campaigns &amp; Media</p>
+                <button class="nav-item" data-tab="moments" type="button">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>Moments</span>
                 </button>
-                <button class="nav-item" data-tab="gallery">
-                    <span class="icon">📷</span> Gallery
+                <button class="nav-item" data-tab="moments-media" type="button">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+                    <span>Moments Media</span>
                 </button>
-                <button class="nav-item" data-tab="opening-hours">
-                    <span class="icon">🕒</span> Opening Hours
+                <button class="nav-item" data-tab="gallery" type="button">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    <span>Gallery</span>
                 </button>
-                <!-- NEW CODE ADDED START -->
-                <button class="nav-item" data-tab="firebase-files">
-                    <span class="icon">📁</span> Firebase Files
+                <button class="nav-item" data-tab="firebase-files" type="button">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+                    <span>Firebase Files</span>
                 </button>
-                <!-- NEW CODE ADDED END -->
             </nav>
+
+            <div class="sidebar-quick-links">
+                <a href="../index.html" target="_blank" rel="noopener" class="quick-site-link">
+                    <span>Live Digital Menu</span>
+                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a href="../home.html" target="_blank" rel="noopener" class="quick-site-link">
+                    <span>Live Home Page</span>
+                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+            </div>
 
             <div class="sidebar-footer">
                 <span id="userEmail" class="user-email">Loading...</span>
-                <button id="logoutBtn" class="logout-btn">Logout</button>
+                <button id="logoutBtn" class="logout-btn" type="button">
+                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Sign Out</span>
+                </button>
             </div>
         </aside>
 
         <!-- Main Content Area -->
-        <main class="main-content">
+        <main class="main-content paper-bg">
             <header class="top-header">
-                <h1 id="pageTitle">Dashboard</h1>
+                <div class="top-header-left">
+                    <button type="button" id="openSidebarBtn" class="mobile-sidebar-btn" aria-label="Open menu">
+                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="top-header-actions">
+                    <a href="../index.html" target="_blank" rel="noopener" class="header-pill-link">
+                        <span>Preview Menu</span>
+                        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                    </a>
+                    <a href="../home.html" target="_blank" rel="noopener" class="header-pill-link header-pill-secondary">
+                        <span>Home</span>
+                        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                    </a>
+                </div>
             </header>
 
             <div class="content-body">
                 <!-- Tab 1: Dynamic Menu Images -->
                 <section id="tab-menu-images" class="tab-content">
-                    <div class="section-intro" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                        <div>
-                            <h3>Manage Dynamic Menu Cards</h3>
-                            <p>Add, edit, or remove menu cards dynamically (up to 10 max).</p>
+                    <div class="section-header-bar">
+                        <div class="section-intro">
+                            <h3>Manage Menu Image Pages</h3>
+                            <p>Drag &amp; drop or choose menu images, give each sheet an optional title, and reorder effortlessly (up to 10 pages).</p>
                         </div>
-                        <button id="addPageBtn" onclick="window.addPage()" style="padding: 10px 16px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
-                            ＋ Add New Page
+                        <button id="addPageBtn" type="button" onclick="window.addPage()" class="btn btn-primary">
+                            + Add New Page
                         </button>
                     </div>
 
-                    <!-- Dynamic Menu Grid Container -->
-                    <div class="menu-grid" id="menuGridContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;">
-                        <!-- Cards are dynamically injected here -->
+                    <div class="menu-grid" id="menuGridContainer">
+                        <!-- Dynamic menu image cards injected by dynamic-menu.js -->
                     </div>
                 </section>
 
                 <!-- Tab 2: Admin Dashboard -->
                 <section id="tab-admin-home" class="tab-content active">
-                    <div class="section-intro">
-                        <h3>Admin Dashboard</h3>
-                        <p>Snapshot of your digital menu, active moments, and today's offer.</p>
-                    </div>
-
-                    <div class="dashboard-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;">
-                        <div class="dashboard-card" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;box-shadow:0 10px 24px rgba(15,23,42,.06);">
-                            <p style="margin:0 0 8px;color:#64748b;font-size:.95rem;font-weight:600;">Menu Pages</p>
-                            <h2 id="dashboardMenuPagesCount" style="margin:0;font-size:2rem;color:#7c3aed;">0</h2>
-                            <small style="color:#475569;">Total dynamic menu cards published</small>
+                    <div class="section-header-bar">
+                        <div class="section-intro">
+                            <h3>Welcome to your Kitchen Studio</h3>
+                            <p>Live snapshot of your uploaded menu pages, guest visits, active offers, and greeting moments.</p>
                         </div>
-                        <div class="dashboard-card" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;box-shadow:0 10px 24px rgba(15,23,42,.06);">
-                            <p style="margin:0 0 8px;color:#64748b;font-size:.95rem;font-weight:600;">Active Moments</p>
-                            <h2 id="dashboardActiveMomentsCount" style="margin:0;font-size:2rem;color:#ef4444;">0</h2>
-                            <small style="color:#475569;">Active moment overlays</small>
-                        </div>
-                        <div class="dashboard-card" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;box-shadow:0 10px 24px rgba(15,23,42,.06);">
-                            <p style="margin:0 0 8px;color:#64748b;font-size:.95rem;font-weight:600;">Current Offer</p>
-                            <p id="dashboardOfferText" style="margin:0;color:#0f172a;line-height:1.5;min-height:56px;">No offer set yet.</p>
-                        </div>
-                        <div class="dashboard-card" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;box-shadow:0 10px 24px rgba(15,23,42,.06);">
-                            <p style="margin:0 0 8px;color:#64748b;font-size:.95rem;font-weight:600;">Last Updated</p>
-                            <p id="dashboardLastUpdated" style="margin:0;color:#0f172a;line-height:1.5;">Not available</p>
+                        <div class="quick-shortcut-group">
+                            <button type="button" class="btn btn-primary" data-jump-tab="menu-images">Manage Menu Images</button>
+                            <button type="button" class="btn btn-secondary" data-jump-tab="today-offer">Update Offer</button>
                         </div>
                     </div>
 
-                    <!-- Analytics Stats -->
-                    <div id="dashboardStats" style="margin-top:24px; display:grid; grid-template-columns: 1fr 420px; gap:20px; align-items:start;">
-                        <div style="background:#ffffff;padding:16px;border-radius:12px;border:1px solid #e6eef8;">
-                            <h4 style="margin:0 0 10px;">Realtime Menu Analytics (last 24 hours)</h4>
-                            <div style="display:flex;gap:12px;margin-bottom:12px;">
-                                <div style="flex:1;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e6eef8;">
-                                    <small style="color:#64748b;">Visitors (MENU_OPEN)</small>
-                                    <div id="statVisitorsToday" style="font-size:1.6rem;font-weight:700;">0</div>
+                    <!-- KPI Cards -->
+                    <div class="dashboard-grid">
+                        <article class="kpi-card">
+                            <p class="kpi-label">Menu Pages</p>
+                            <h2 id="dashboardMenuPagesCount" class="kpi-value kpi-crimson">0</h2>
+                            <small class="kpi-sub">Published menu sheets</small>
+                        </article>
+                        <article class="kpi-card">
+                            <p class="kpi-label">Active Moments</p>
+                            <h2 id="dashboardActiveMomentsCount" class="kpi-value kpi-herb">0</h2>
+                            <small class="kpi-sub">Active greeting overlays</small>
+                        </article>
+                        <article class="kpi-card">
+                            <p class="kpi-label">Today’s Offer</p>
+                            <p id="dashboardOfferText" class="kpi-text">No offer set yet.</p>
+                        </article>
+                        <article class="kpi-card">
+                            <p class="kpi-label">Last Updated</p>
+                            <p id="dashboardLastUpdated" class="kpi-text">Not available</p>
+                        </article>
+                    </div>
+
+                    <!-- Analytics Panel -->
+                    <div id="dashboardStats" class="analytics-layout">
+                        <div class="admin-panel">
+                            <div class="panel-heading">
+                                <h4>Realtime Menu Analytics</h4>
+                                <span class="panel-tag">Last 24 hours &amp; This Month</span>
+                            </div>
+
+                            <div class="stat-trio">
+                                <div class="stat-tile">
+                                    <small>Today · Visitors</small>
+                                    <div id="statVisitorsToday" class="stat-num">0</div>
                                 </div>
-                                <div style="flex:1;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e6eef8;">
-                                    <small style="color:#64748b;">Unique Sessions</small>
-                                    <div id="statUniqueSessions" style="font-size:1.6rem;font-weight:700;">0</div>
+                                <div class="stat-tile">
+                                    <small>Today · Unique Sessions</small>
+                                    <div id="statUniqueSessions" class="stat-num">0</div>
                                 </div>
-                                <div style="flex:1;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e6eef8;">
-                                    <small style="color:#64748b;">Page Views</small>
-                                    <div id="statPageViews" style="font-size:1.6rem;font-weight:700;">0</div>
+                                <div class="stat-tile">
+                                    <small>Today · Page Views</small>
+                                    <div id="statPageViews" class="stat-num">0</div>
                                 </div>
                             </div>
 
-                            <div style="display:flex;gap:12px;margin-bottom:12px;">
-                                <div style="flex:1;background:#fff7ed;padding:10px;border-radius:8px;border:1px solid #fde3c6;">
-                                    <small style="color:#944">This Month - Visitors</small>
-                                    <div id="statVisitorsMonth" style="font-size:1.2rem;font-weight:700;">0</div>
+                            <div class="stat-trio stat-trio-warm">
+                                <div class="stat-tile stat-tile-warm">
+                                    <small>This Month · Visitors</small>
+                                    <div id="statVisitorsMonth" class="stat-num-sm">0</div>
                                 </div>
-                                <div style="flex:1;background:#fff7ed;padding:10px;border-radius:8px;border:1px solid #fde3c6;">
-                                    <small style="color:#944">This Month - Unique Sessions</small>
-                                    <div id="statUniqueSessionsMonth" style="font-size:1.2rem;font-weight:700;">0</div>
+                                <div class="stat-tile stat-tile-warm">
+                                    <small>This Month · Sessions</small>
+                                    <div id="statUniqueSessionsMonth" class="stat-num-sm">0</div>
                                 </div>
-                                <div style="flex:1;background:#fff7ed;padding:10px;border-radius:8px;border:1px solid #fde3c6;">
-                                    <small style="color:#944">This Month - Page Views</small>
-                                    <div id="statPageViewsMonth" style="font-size:1.2rem;font-weight:700;">0</div>
+                                <div class="stat-tile stat-tile-warm">
+                                    <small>This Month · Page Views</small>
+                                    <div id="statPageViewsMonth" class="stat-num-sm">0</div>
                                 </div>
                             </div>
 
-                            <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;">
-                                <button id="showDetailedBtn" style="background:#2563eb;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700;">Show Detailed Analytics</button>
-                                <button id="hideDetailedBtn" style="display:none;background:#6b7280;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700;">Hide Detailed Analytics</button>
-                                <small style="color:#64748b;margin-left:8px;">Detailed stats load on demand.</small>
+                            <div class="detailed-toggle-row">
+                                <button id="showDetailedBtn" type="button" class="btn btn-secondary btn-sm">Show Detailed Analytics</button>
+                                <button id="hideDetailedBtn" type="button" class="btn btn-secondary btn-sm" style="display:none;">Hide Detailed Analytics</button>
+                                <small class="field-hint">Detailed stats load on demand.</small>
                             </div>
 
-                            <div id="detailedAnalytics" style="display:none;margin-top:12px;border-radius:8px;padding:10px;background:#ffffff;border:1px solid #eef2ff;">
-                                <div id="detailedLast7" style="margin-bottom:8px;"></div>
-                                <div id="detailedMonthly" style="margin-bottom:8px;"></div>
-                                <div id="detailedYearly" style="margin-bottom:8px;"></div>
-                                <div id="detailedAllTime" style="margin-bottom:8px;"></div>
+                            <div id="detailedAnalytics" class="detailed-box" style="display:none;">
+                                <div id="detailedLast7" class="detailed-item"></div>
+                                <div id="detailedMonthly" class="detailed-item"></div>
+                                <div id="detailedYearly" class="detailed-item"></div>
+                                <div id="detailedAllTime" class="detailed-item"></div>
                             </div>
 
-                            <h5 style="margin:8px 0;">Events Breakdown</h5>
-                            <div id="eventsBreakdown" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:12px;"></div>
+                            <h5 class="sub-heading">Events Breakdown</h5>
+                            <div id="eventsBreakdown" class="breakdown-grid"></div>
 
-                            <h5 style="margin:8px 0;">Page Views (by page)</h5>
-                            <div id="pageViewsList" style="max-height:220px;overflow:auto;border-radius:8px;padding:8px;border:1px solid #f1f5f9;background:#fbfdff;"></div>
+                            <h5 class="sub-heading">Page Views (by Menu Sheet)</h5>
+                            <div id="pageViewsList" class="scroll-list"></div>
 
-                            <h5 style="margin:12px 0 8px;">Device Breakdown</h5>
-                            <div id="deviceTypeBreakdown" style="display:flex;gap:8px;margin-bottom:8px;"></div>
-                            <div id="osBreakdown" style="display:flex;gap:8px;margin-bottom:8px;"></div>
-                            <div id="brandBreakdown" style="display:flex;gap:8px;margin-bottom:8px;"></div>
-                            <div id="browserBreakdown" style="display:flex;gap:8px;margin-bottom:8px;"></div>
-                            <div id="screenSizeBreakdown" style="display:flex;gap:8px;margin-bottom:8px;"></div>
+                            <h5 class="sub-heading">Device Breakdown</h5>
+                            <div id="deviceTypeBreakdown" class="chip-row"></div>
+                            <div id="osBreakdown" class="chip-row"></div>
+                            <div id="brandBreakdown" class="chip-row"></div>
+                            <div id="browserBreakdown" class="chip-row"></div>
+                            <div id="screenSizeBreakdown" class="chip-row"></div>
                         </div>
 
-                        <div style="background:#ffffff;padding:16px;border-radius:12px;border:1px solid #e6eef8;">
-                            <h4 style="margin:0 0 10px;">Recent Events</h4>
-                            <div id="recentEventsList" style="max-height:520px;overflow:auto;font-family:monospace;font-size:.9rem;padding:8px;border-radius:8px;border:1px solid #f1f5f9;background:#fcfeff;"></div>
+                        <div class="admin-panel">
+                            <div class="panel-heading">
+                                <h4>Recent Guest Activity</h4>
+                            </div>
+                            <div id="recentEventsList" class="recent-events-feed"></div>
                         </div>
                     </div>
                 </section>
@@ -185,17 +259,17 @@
                 <!-- Tab 3: Today's Offer -->
                 <section id="tab-today-offer" class="tab-content">
                     <div class="section-intro">
-                        <h3>Today's Offer</h3>
-                        <p>Update the announcement that appears on the homepage and menu landing pages.</p>
+                        <h3>Today’s Offer Banner</h3>
+                        <p>Update the promotional ribbon displayed at the top of your Home and Digital Menu pages.</p>
                     </div>
-                    <div style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0;">
-                        <div style="display:grid;gap:16px;">
-                            <div>
-                                <label style="font-weight:600; display:block; margin-bottom:6px;">Today’s offer message</label>
-                                <textarea id="todayOfferAnnouncementInput" rows="4" placeholder="Enter the banner text for today's offer" style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-size:0.95rem;"></textarea>
+                    <div class="admin-panel form-panel-narrow">
+                        <div class="form-stack">
+                            <div class="field-group">
+                                <label for="todayOfferAnnouncementInput">Offer announcement text</label>
+                                <textarea id="todayOfferAnnouncementInput" rows="4" placeholder="e.g. Buy 3 Large Pizzas &amp; get Garlic Bread FREE!"></textarea>
                             </div>
-                            <div style="display:flex;justify-content:flex-end;">
-                                <button id="saveTodayOfferBtn" type="button" style="background:#2563eb;color:#ffffff;border:none;padding:12px 22px;border-radius:10px;cursor:pointer;font-weight:700;">Save Today's Offer</button>
+                            <div class="form-actions">
+                                <button id="saveTodayOfferBtn" type="button" class="btn btn-primary">Save Today’s Offer</button>
                             </div>
                         </div>
                     </div>
@@ -204,274 +278,260 @@
                 <!-- Tab 4: Restaurant Info -->
                 <section id="tab-restaurant-info" class="tab-content">
                     <div class="section-intro">
-                        <h3>Restaurant Info</h3>
-                        <p>Update address, contact details, map link, and social profiles for the home page.</p>
+                        <h3>Restaurant Information</h3>
+                        <p>Keep your address, phone, WhatsApp order number, Google Maps pin, and social links up to date.</p>
                     </div>
-                    <div style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0; display:grid;gap:18px;">
-                        <div>
-                            <label style="font-weight:600; display:block; margin-bottom:6px;">Address</label>
-                            <textarea id="siteAddressInput" rows="3" style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-size:0.95rem;"></textarea>
-                        </div>
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
-                            <div>
-                                <label style="font-weight:600; display:block; margin-bottom:6px;">Phone</label>
-                                <input id="sitePhoneInput" type="text" placeholder="+91 96435 38871" style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-size:0.95rem;" />
+                    <div class="admin-panel form-panel-wide">
+                        <div class="form-stack">
+                            <div class="field-group">
+                                <label for="siteAddressInput">Address</label>
+                                <textarea id="siteAddressInput" rows="3"></textarea>
                             </div>
-                            <div>
-                                <label style="font-weight:600; display:block; margin-bottom:6px;">Email</label>
-                                <input id="siteEmailInput" type="email" placeholder="whtdfork@gmail.com" style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-size:0.95rem;" />
+                            <div class="field-grid-2">
+                                <div class="field-group">
+                                    <label for="sitePhoneInput">Phone</label>
+                                    <input id="sitePhoneInput" type="text" placeholder="+91 96435 38871" />
+                                </div>
+                                <div class="field-group">
+                                    <label for="siteEmailInput">Email</label>
+                                    <input id="siteEmailInput" type="email" placeholder="whtdfork@gmail.com" />
+                                </div>
                             </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
-                            <div>
-                                <label style="font-weight:600; display:block; margin-bottom:6px;">WhatsApp Number</label>
-                                <input id="siteWhatsappInput" type="text" placeholder="919643538871" style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-size:0.95rem;" />
+                            <div class="field-grid-2">
+                                <div class="field-group">
+                                    <label for="siteWhatsappInput">WhatsApp Number (with country code)</label>
+                                    <input id="siteWhatsappInput" type="text" placeholder="919643538871" />
+                                </div>
+                                <div class="field-group">
+                                    <label for="siteMapUrlInput">Google Maps URL</label>
+                                    <input id="siteMapUrlInput" type="url" placeholder="https://maps.app.goo.gl/..." />
+                                </div>
                             </div>
-                            <div>
-                                <label style="font-weight:600; display:block; margin-bottom:6px;">Map URL</label>
-                                <input id="siteMapUrlInput" type="url" placeholder="https://maps.app.goo.gl/..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-size:0.95rem;" />
+                            <div class="field-grid-2">
+                                <div class="field-group">
+                                    <label for="siteInstagramInput">Instagram URL</label>
+                                    <input id="siteInstagramInput" type="url" placeholder="https://instagram.com/..." />
+                                </div>
+                                <div class="field-group">
+                                    <label for="siteFacebookInput">Facebook URL</label>
+                                    <input id="siteFacebookInput" type="url" placeholder="https://facebook.com/..." />
+                                </div>
                             </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
-                            <div>
-                                <label style="font-weight:600; display:block; margin-bottom:6px;">Instagram URL</label>
-                                <input id="siteInstagramInput" type="url" placeholder="https://instagram.com/..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-size:0.95rem;" />
+                            <div class="field-group">
+                                <label for="siteYoutubeInput">YouTube URL</label>
+                                <input id="siteYoutubeInput" type="url" placeholder="https://youtube.com/..." />
                             </div>
-                            <div>
-                                <label style="font-weight:600; display:block; margin-bottom:6px;">Facebook URL</label>
-                                <input id="siteFacebookInput" type="url" placeholder="https://facebook.com/..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-size:0.95rem;" />
+                            <div class="form-actions">
+                                <button id="saveRestaurantInfoBtn" type="button" class="btn btn-primary">Save Restaurant Info</button>
                             </div>
-                        </div>
-                        <div>
-                            <label style="font-weight:600; display:block; margin-bottom:6px;">YouTube URL</label>
-                            <input id="siteYoutubeInput" type="url" placeholder="https://youtube.com/..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-size:0.95rem;" />
-                        </div>
-                        <div style="display:flex;justify-content:flex-end;">
-                            <button id="saveRestaurantInfoBtn" type="button" style="background:#16a34a;color:#ffffff;border:none;padding:12px 22px;border-radius:10px;cursor:pointer;font-weight:700;">Save Restaurant Info</button>
                         </div>
                     </div>
                 </section>
 
-                <!-- Tab 4: Moments ⭐ -->
+                <!-- Tab 5: Moments -->
                 <section id="tab-moments" class="tab-content">
                     <div class="section-intro">
-                        <h3>Moments Engine ⭐</h3>
-                        <p>Manage warm welcomes, festival greetings, and special occasion overlays for your customers.</p>
+                        <h3>Moments Engine</h3>
+                        <p>Manage warm welcomes, festival greetings, and special occasion overlays for your guests.</p>
                     </div>
 
                     <div class="moments-grid" id="momentsGrid">
-                        <div class="moment-card active-moment" style="max-width: 650px; background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                                <h4 style="font-size: 1.2rem; font-weight: 700;">Occasion Greeting Overlay</h4>
+                        <div class="moment-card active-moment admin-panel moment-editor-card">
+                            <div class="moment-card-head">
+                                <h4>Occasion Greeting Overlay</h4>
                                 <span class="active-badge" id="momentBadge">ACTIVE</span>
                             </div>
 
-                            <!-- Configuration Form -->
-                            <div class="moment-form" style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px;">
-                                <div>
-                                    <label style="font-weight: 600; display: block; margin-bottom: 4px;">Occasion / Theme:</label>
-                                    <select id="momentThemeSelect" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;">
-                                        <option value="welcome">Everyday Welcome 🍽️</option>
-                                        <option value="diwali">Diwali Festival 🪔</option>
-                                        <option value="holi">Holi Festival of Colors 🎨</option>
-                                        <option value="birthday">Birthday Celebration 🎉</option>
-                                        <option value="newyear">Happy New Year 🎆</option>
-                                        <option value="christmas">Merry Christmas 🎄</option>
-                                        <option value="republic">Republic Day / Independence Day 🇮🇳</option>
+                            <div class="moment-form form-stack">
+                                <div class="field-group">
+                                    <label for="momentThemeSelect">Occasion / Theme</label>
+                                    <select id="momentThemeSelect">
+                                        <option value="welcome">Everyday Welcome</option>
+                                        <option value="diwali">Diwali Festival</option>
+                                        <option value="holi">Holi Festival of Colors</option>
+                                        <option value="birthday">Birthday Celebration</option>
+                                        <option value="newyear">Happy New Year</option>
+                                        <option value="christmas">Merry Christmas</option>
+                                        <option value="republic">Republic Day / Independence Day</option>
                                     </select>
                                 </div>
 
-                                <div>
-                                    <label style="font-weight: 600; display: block; margin-bottom: 4px;">Title:</label>
-                                    <input type="text" id="momentTitleInput" placeholder="e.g. Happy Diwali!" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;" />
+                                <div class="field-group">
+                                    <label for="momentTitleInput">Title</label>
+                                    <input type="text" id="momentTitleInput" placeholder="e.g. Happy Diwali!" />
                                 </div>
 
-                                <div>
-                                    <label style="font-weight: 600; display: block; margin-bottom: 4px;">Subtitle / Message:</label>
-                                    <textarea id="momentSubtitleInput" rows="3" placeholder="e.g. Wishing you prosperity and delicious moments!" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;"></textarea>
+                                <div class="field-group">
+                                    <label for="momentSubtitleInput">Subtitle / Message</label>
+                                    <textarea id="momentSubtitleInput" rows="3" placeholder="e.g. Wishing you prosperity and delicious moments!"></textarea>
                                 </div>
 
-                                <!-- 1. Animation Item Block -->
-                                <div style="background: #f9f9f9; padding: 12px; border-radius: 8px; border: 1px solid #eee;">
-                                    <label style="font-weight: 700; display: block; margin-bottom: 6px;">✨ Lottie Animation (.json):</label>
-                                    <select id="animModeSelect" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 8px;">
+                                <!-- 1. Animation -->
+                                <div class="media-picker-box">
+                                    <label for="animModeSelect">Lottie Animation (.json)</label>
+                                    <select id="animModeSelect">
                                         <option value="url">Direct URL</option>
                                         <option value="firebase">Choose from Firebase Media</option>
                                     </select>
-                                    
                                     <div id="animUrlGroup">
-                                        <input type="url" id="momentLottieInput" placeholder="https://.../animation.json" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;" />
+                                        <input type="url" id="momentLottieInput" placeholder="https://.../animation.json" />
                                     </div>
                                     <div id="animFirebaseGroup" style="display: none;">
-                                        <select id="momentLottiePicker" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;">
+                                        <select id="momentLottiePicker">
                                             <option value="">-- Select Lottie File from Firebase --</option>
                                         </select>
                                     </div>
                                 </div>
 
-                                <!-- 2. Image Item Block -->
-                                <div style="background: #f9f9f9; padding: 12px; border-radius: 8px; border: 1px solid #eee;">
-                                    <label style="font-weight: 700; display: block; margin-bottom: 6px;">🖼️ Banner / Image (.png, .jpg, .gif, .svg):</label>
-                                    <select id="imageModeSelect" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 8px;">
+                                <!-- 2. Image -->
+                                <div class="media-picker-box">
+                                    <label for="imageModeSelect">Banner / Image (.png, .jpg, .gif, .svg)</label>
+                                    <select id="imageModeSelect">
                                         <option value="url">Direct URL</option>
                                         <option value="firebase">Choose from Firebase Media</option>
                                     </select>
-
                                     <div id="imageUrlGroup">
-                                        <input type="url" id="momentImageInput" placeholder="https://.../image.png" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;" />
+                                        <input type="url" id="momentImageInput" placeholder="https://.../image.png" />
                                     </div>
                                     <div id="imageFirebaseGroup" style="display: none;">
-                                        <select id="momentImagePicker" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;">
+                                        <select id="momentImagePicker">
                                             <option value="">-- Select Image from Firebase --</option>
                                         </select>
                                     </div>
                                 </div>
 
-                                <!-- 3. Audio Item Block -->
-                                <div style="background: #f9f9f9; padding: 12px; border-radius: 8px; border: 1px solid #eee;">
-                                    <label style="font-weight: 700; display: block; margin-bottom: 6px;">🎵 Background Audio (.mp3):</label>
-                                    <select id="audioModeSelect" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 8px;">
+                                <!-- 3. Audio -->
+                                <div class="media-picker-box">
+                                    <label for="audioModeSelect">Background Audio (.mp3)</label>
+                                    <select id="audioModeSelect">
                                         <option value="url">Direct URL</option>
                                         <option value="firebase">Choose from Firebase Media</option>
                                     </select>
-
                                     <div id="audioUrlGroup">
-                                        <input type="url" id="momentAudioInput" placeholder="https://.../audio.mp3" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;" />
+                                        <input type="url" id="momentAudioInput" placeholder="https://.../audio.mp3" />
                                     </div>
                                     <div id="audioFirebaseGroup" style="display: none;">
-                                        <select id="momentAudioPicker" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;">
+                                        <select id="momentAudioPicker">
                                             <option value="">-- Select Audio File from Firebase --</option>
                                         </select>
                                     </div>
                                 </div>
 
-                                <!-- 4. Video Item Block -->
-                                <div style="background: #f9f9f9; padding: 12px; border-radius: 8px; border: 1px solid #eee;">
-                                    <label style="font-weight: 700; display: block; margin-bottom: 6px;">🎥 Background Video (.mp4):</label>
-                                    <select id="videoModeSelect" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 8px;">
+                                <!-- 4. Video -->
+                                <div class="media-picker-box">
+                                    <label for="videoModeSelect">Background Video (.mp4)</label>
+                                    <select id="videoModeSelect">
                                         <option value="url">Direct URL</option>
                                         <option value="firebase">Choose from Firebase Media</option>
                                     </select>
-
                                     <div id="videoUrlGroup">
-                                        <input type="url" id="momentVideoInput" placeholder="https://.../video.mp4" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;" />
+                                        <input type="url" id="momentVideoInput" placeholder="https://.../video.mp4" />
                                     </div>
                                     <div id="videoFirebaseGroup" style="display: none;">
-                                        <select id="momentVideoPicker" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;">
+                                        <select id="momentVideoPicker">
                                             <option value="">-- Select Video File from Firebase --</option>
                                         </select>
                                     </div>
                                 </div>
 
-                                <div>
-                                    <label style="font-weight: 600; display: block; margin-bottom: 4px;">Overlay Duration (ms):</label>
-                                    <input type="number" id="momentDurationInput" value="4000" step="500" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;" />
+                                <div class="field-group">
+                                    <label for="momentDurationInput">Overlay Duration (ms)</label>
+                                    <input type="number" id="momentDurationInput" value="4000" step="500" />
                                 </div>
 
-                                <div style="background: #f7fbff; padding: 16px; border-radius: 10px; border: 1px solid #dcecf9; margin-top: 10px;">
-                                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <div class="page-selection-box">
+                                    <label class="checkbox-row">
                                         <input type="checkbox" id="applyMomentToAllPages" />
-                                        <label for="applyMomentToAllPages" style="font-weight: 600;">Apply to all menu pages</label>
-                                    </div>
-                                    <div id="momentPageSelectionContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; max-height: 220px; overflow: auto; padding-top: 4px;"></div>
-                                    <small style="color: #555; display: block; margin-top: 10px;">Choose which menu pages should display this greeting overlay.</small>
+                                        <span>Apply to all pages</span>
+                                    </label>
+                                    <div id="momentPageSelectionContainer" class="page-selection-grid"></div>
+                                    <small class="field-hint">Choose which website pages should display this greeting overlay.</small>
                                 </div>
                             </div>
 
-                            <div class="card-actions" style="display: flex; gap: 10px;">
-                                <button class="upload-btn" type="button" id="saveMomentConfigBtn" style="background: #28a745; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600;">Save Settings</button>
-                                <button class="upload-btn" type="button" id="previewMomentBtn" style="background: #6c757d; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600;">Preview</button>
-                                <button class="save-btn" id="toggleMomentBtn" type="button" style="padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600;">Deactivate</button>
+                            <div class="card-actions moment-actions">
+                                <button class="upload-btn" type="button" id="saveMomentConfigBtn">Save Settings</button>
+                                <button class="upload-btn" type="button" id="previewMomentBtn">Preview</button>
+                                <button class="save-btn" id="toggleMomentBtn" type="button">Deactivate</button>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Tab 5: Moments Media 📂 (Dedicated Firebase Moments Storage Manager) -->
+                <!-- Tab 6: Moments Media -->
                 <section id="tab-moments-media" class="tab-content">
                     <div class="section-intro">
-                        <h3>Moments Media Library 📂</h3>
-                        <p>Upload, view, and manage animations, images, audio tracks, and videos stored under the <code>moments/</code> Firebase directory.</p>
+                        <h3>Moments Media Library</h3>
+                        <p>Upload, view, and manage animations, images, audio tracks, and videos stored under <code>moments/</code>.</p>
                     </div>
 
-                    <div style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0; margin-bottom: 24px;">
-                        <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 12px;">Upload New File to <code>moments/</code> Directory</h4>
-                        
-                        <div style="display: flex; gap: 10px; align-items: center;">
-                            <input type="file" id="momentsMediaFileInput" accept=".json,.png,.jpg,.jpeg,.webp,.gif,.svg,.mp3,.mp4" style="padding: 8px; border-radius: 6px; border: 1px solid #ccc; flex-grow: 1;" />
-                            <button id="uploadMomentsMediaBtn" type="button" style="background: #007bff; color: white; border: none; padding: 9px 18px; border-radius: 6px; cursor: pointer; font-weight: 600;">
-                                Upload File
-                            </button>
+                    <div class="admin-panel upload-panel">
+                        <h4>Upload New File to <code>moments/</code></h4>
+                        <div class="upload-row">
+                            <input type="file" id="momentsMediaFileInput" accept=".json,.png,.jpg,.jpeg,.webp,.gif,.svg,.mp3,.mp4" />
+                            <button id="uploadMomentsMediaBtn" type="button" class="btn btn-primary">Upload File</button>
                         </div>
-                        <div id="momentsMediaUploadStatus" style="font-size: 0.9rem; margin-top: 10px; font-weight: bold;"></div>
-                        <small style="color: #666; display: block; margin-top: 6px;">Supported files: .json (Lottie), .png, .jpg, .webp, .gif, .svg, .mp3, .mp4</small>
+                        <div id="momentsMediaUploadStatus" class="upload-status-text"></div>
+                        <small class="field-hint">Supported files: .json (Lottie), .png, .jpg, .webp, .gif, .svg, .mp3, .mp4</small>
                     </div>
 
-                    <div style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0;">
-                        <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 12px;">Uploaded Files</h4>
-                        <div id="momentsMediaGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px;">
+                    <div class="admin-panel">
+                        <h4>Uploaded Files</h4>
+                        <div id="momentsMediaGrid" class="files-grid">
                             <p class="muted">Loading moments media library...</p>
                         </div>
                     </div>
                 </section>
 
-                <!-- Tab 6: Gallery -->
+                <!-- Tab 7: Gallery -->
                 <section id="tab-gallery" class="tab-content">
                     <div class="section-intro">
                         <h3>Gallery</h3>
-                        <p>History of all uploaded images with audit details.</p>
+                        <p>History of uploaded images and storefront assets.</p>
                     </div>
-                    <div id="imageGallery" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-top: 20px;">
+                    <div id="imageGallery" class="files-grid">
                         <p class="muted">Loading images...</p>
                     </div>
                 </section>
 
-                <!-- Tab 7: Opening Hours -->
+                <!-- Tab 8: Opening Hours -->
                 <section id="tab-opening-hours" class="tab-content">
                     <div class="section-intro">
                         <h3>Opening Hours</h3>
                         <p>Schedule opening and closing timings.</p>
                     </div>
                     <div class="placeholder-box">
-                        <p class="muted">Coming soon in future update.</p>
+                        <p class="muted">Opening hours editor coming soon. Current timings are configured in <code>site-config.js</code>.</p>
                     </div>
                 </section>
 
-                <!-- NEW CODE ADDED START -->
-                <!-- Tab 8: Firebase Files -->
+                <!-- Tab 9: Firebase Files -->
                 <section id="tab-firebase-files" class="tab-content">
                     <div class="section-intro">
                         <h3>Firebase Files</h3>
-                        <p>Upload, view, and manage files stored in your general Firebase Storage directory.</p>
+                        <p>Upload, view, and manage files stored in your Firebase Storage directory.</p>
                     </div>
 
-                    <div style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0; margin-bottom: 24px;">
-                        <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 12px;">Upload New File</h4>
-                        
-                        <div style="display: flex; gap: 10px; align-items: center;">
-                            <input type="file" id="generalFileInput" style="padding: 8px; border-radius: 6px; border: 1px solid #ccc; flex-grow: 1;" />
-                            <button id="uploadGeneralFileBtn" type="button" style="background: #007bff; color: white; border: none; padding: 9px 18px; border-radius: 6px; cursor: pointer; font-weight: 600;">
-                                Upload File
-                            </button>
+                    <div class="admin-panel upload-panel">
+                        <h4>Upload New File</h4>
+                        <div class="upload-row">
+                            <input type="file" id="generalFileInput" />
+                            <button id="uploadGeneralFileBtn" type="button" class="btn btn-primary">Upload File</button>
                         </div>
-                        <div id="generalFileUploadStatus" style="font-size: 0.9rem; margin-top: 10px; font-weight: bold;"></div>
+                        <div id="generalFileUploadStatus" class="upload-status-text"></div>
                     </div>
 
-                    <div style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0;">
-                        <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 12px;">Uploaded Files</h4>
-                        <div id="firebaseFilesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px;">
+                    <div class="admin-panel">
+                        <h4>Uploaded Files</h4>
+                        <div id="firebaseFilesGrid" class="files-grid">
                             <p class="muted">Loading files...</p>
                         </div>
                     </div>
                 </section>
-                <!-- NEW CODE ADDED END -->
-
             </div>
         </main>
     </div>
 
-    <!-- Main Entry Admin Logic Script -->
-   <!-- Replace your old script tag with this -->
-<script type="module" src="../js/admin.js"></script>
+    <script type="module" src="../js/admin.js"></script>
 </body>
 </html>

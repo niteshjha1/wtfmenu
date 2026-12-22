@@ -1,20 +1,20 @@
 {
-  "name": "Wht D Fork",
+  "name": "Wht D Fork | Pure Veg Restaurant",
   "short_name": "Wht D Fork",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#121212",
-  "theme_color": "#A30B17",
+  "background_color": "#fbf6ee",
+  "theme_color": "#9b111e",
   "icons": [
     {
-      "src": "images/Cover.JPG",
+      "src": "images/icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png"
     },
     {
-      "src": "images/Cover.JPG",
+      "src": "images/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png"
     }
   ]
 }

@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Wht D Fork — Shared Culinary Design System
+   Warm artisanal parchment, royal crimson, marigold gold & espresso ink.
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --bg-parchment: #faf3e6;
+  --bg-surface: #fffdf9;
+  --bg-tinted: #f2e5d2;
+  --bg-subtle: #f7eedf;
+  --bg-espresso: #1e120d;
+  --bg-espresso-soft: #2b1a13;
+
+  /* Ink */
+  --ink-primary: #22130d;
+  --ink-secondary: #5c4940;
+  --ink-muted: #867368;
+  --ink-inverse: #fdf7ee;
+  --ink-inverse-muted: #cbb9ac;
+
+  /* Brand Accents */
+  --crimson: #9b111e;
+  --crimson-deep: #720b15;
+  --crimson-soft: rgba(155, 17, 30, 0.08);
+  --crimson-border: rgba(155, 17, 30, 0.22);
+  --gold: #dfa028;
+  --gold-light: #f3c864;
+  --gold-soft: rgba(223, 160, 40, 0.14);
+  --herb: #1f7a45;
+  --herb-soft: #e7f5ec;
+
+  /* Borders & Elevation */
+  --border-warm: rgba(68, 38, 22, 0.11);
+  --border-strong: rgba(68, 38, 22, 0.2);
+  --shadow-xs: 0 2px 8px rgba(34, 19, 13, 0.05);
+  --shadow-sm: 0 8px 24px -8px rgba(34, 19, 13, 0.1);
+  --shadow-md: 0 18px 44px -14px rgba(34, 19, 13, 0.14);
+  --shadow-lg: 0 28px 70px -20px rgba(34, 19, 13, 0.22);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--bg-parchment);
+  line-height: 1.6;
+}
+
+/* Subtle warm paper atmosphere */
+.paper-bg {
+  background-color: var(--bg-parchment);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(223, 160, 40, 0.12), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(155, 17, 30, 0.07), transparent 42%),
+    radial-gradient(circle at 50% 100%, rgba(223, 160, 40, 0.09), transparent 50%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Shared Icon Sizing */
+.ui-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-icon-sm {
+  width: 15px;
+  height: 15px;
+}
+
+.ui-icon-lg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primary {
+  background: var(--crimson);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(155, 17, 30, 0.45);
+}
+
+.btn-primary:hover {
+  background: var(--crimson-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -6px rgba(155, 17, 30, 0.55);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+  transform: translateY(-2px);
+}
+
+.btn-ghost-light {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--crimson);
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.25);
+}
+
+.btn-ghost-light:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+/* Reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

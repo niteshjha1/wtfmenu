@@ -1,96 +1,264 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
+/* ==========================================================================
+   Wht D Fork — Admin Login Stylesheet
+   ========================================================================== */
 
 body {
-    background-color: #f4f5f7;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 36px);
 }
 
+.login-shell {
+  width: 100%;
+  max-width: 920px;
+  background: var(--bg-surface);
+  border-radius: 28px;
+  border: 1px solid var(--border-warm);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 540px;
+}
+
+/* Visual Panel */
+.login-visual {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-espresso);
+  color: #ffffff;
+  display: flex;
+}
+
+.login-visual-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.48;
+  transform: scale(1.04);
+}
+
+.login-visual-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(175deg, rgba(30, 18, 13, 0.55) 0%, rgba(114, 11, 21, 0.76) 55%, rgba(24, 12, 9, 0.94) 100%);
+}
+
+.login-visual-content {
+  position: relative;
+  z-index: 2;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.login-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.login-crest img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+}
+
+.login-crest span {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.visual-eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--gold-light);
+}
+
+.login-visual-copy h1 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.login-visual-copy p:last-child {
+  margin: 0;
+  color: rgba(255, 246, 236, 0.84);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* Form Panel */
 .login-container {
-    background: #ffffff;
-    padding: 2.5rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    width: 100%;
-    max-width: 400px;
+  padding: clamp(32px, 5vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-mobile-logo {
+  display: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  margin: 0 auto 14px;
 }
 
 .login-header {
-    text-align: center;
-    margin-bottom: 2rem;
+  margin-bottom: 28px;
+}
+
+.login-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--crimson);
 }
 
 .login-header h2 {
-    color: #111827;
-    font-size: 1.75rem;
-    font-weight: 700;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--ink-primary);
+  line-height: 1.15;
 }
 
-.login-header p {
-    color: #6b7280;
-    font-size: 0.875rem;
-    margin-top: 0.25rem;
+.login-header p:last-child {
+  margin: 8px 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
 }
 
 .form-group {
-    margin-bottom: 1.25rem;
+  margin-bottom: 18px;
 }
 
 .form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    color: #374151;
-    font-size: 0.875rem;
-    font-weight: 500;
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ink-primary);
+  font-size: 0.84rem;
+  font-weight: 700;
 }
 
 .form-group input {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    font-size: 1rem;
-    outline: none;
-    transition: border-color 0.2s;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg-parchment);
+  color: var(--ink-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-group input:focus {
-    border-color: #2563eb;
+  background: #ffffff;
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px var(--crimson-soft);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 44px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.toggle-password:hover {
+  color: var(--crimson);
+  background: var(--crimson-soft);
 }
 
 .error-message {
-    color: #dc2626;
-    font-size: 0.875rem;
-    margin-bottom: 1rem;
+  display: none;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 11px 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.login-submit {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 0.96rem;
+  margin-top: 6px;
+}
+
+.login-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.login-footer-links {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-warm);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.login-footer-links a:hover {
+  color: var(--crimson);
+}
+
+@media (max-width: 780px) {
+  .login-shell {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    min-height: auto;
+  }
+
+  .login-visual {
     display: none;
+  }
+
+  .login-mobile-logo {
+    display: block;
+  }
+
+  .login-header {
     text-align: center;
-}
-
-button[type="submit"] {
-    width: 100%;
-    padding: 0.75rem;
-    background-color: #111827;
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-button[type="submit"]:hover {
-    background-color: #1f2937;
-}
-
-button[type="submit"]:disabled {
-    background-color: #9ca3af;
-    cursor: not-allowed;
+  }
 }

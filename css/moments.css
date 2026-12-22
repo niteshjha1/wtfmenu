@@ -91,20 +91,21 @@
 }
 
 .moment-card.active-moment {
-    border: 2px solid #2563eb;
-    background: #f8fafc;
+    border: 1px solid var(--border-warm, rgba(68, 38, 22, 0.12));
+    background: var(--bg-surface, #fffdf9);
 }
 
 .active-badge {
     position: absolute;
     top: 12px;
     right: 12px;
-    background: #16a34a;
+    background: #1f7a45;
     color: #ffffff;
     font-size: 0.7rem;
     font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
@@ -118,8 +119,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(8px);
+    background: rgba(24, 13, 9, 0.86);
+    backdrop-filter: blur(10px);
     transition: opacity 0.5s ease;
     z-index: 9999;
 }
@@ -131,15 +132,16 @@
 
 /* Central Card */
 .moment-content-card {
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 30px;
+    background: #fffdf9;
+    border: 1px solid rgba(223, 160, 40, 0.35);
+    border-radius: 24px;
+    padding: 32px;
     max-width: 450px;
     width: min(450px, calc(100% - 40px));
     margin: 0 auto;
     box-sizing: border-box;
     text-align: center;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
     animation: zoomIn 0.4s ease-out;
     position: relative;
     overflow: hidden;
@@ -166,23 +168,25 @@
 .moment-banner-img {
     max-width: 100%;
     max-height: 160px;
-    border-radius: 12px;
+    border-radius: 14px;
     object-fit: cover;
     margin-bottom: 15px;
 }
 
 .moment-title {
-    font-size: 1.6rem;
-    font-weight: 800;
+    font-family: var(--font-display, "Playfair Display", Georgia, serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
     margin-bottom: 10px;
-    color: #7c3aed;
-    text-shadow: 0 2px 18px rgba(124, 58, 237, 0.28);
+    color: #9b111e;
 }
 
 .moment-subtitle {
-    font-size: 1rem;
-    color: #555555;
-    line-height: 1.5;
+    font-size: 0.98rem;
+    color: #5c4940;
+    line-height: 1.55;
     margin-bottom: 20px;
 }
 
