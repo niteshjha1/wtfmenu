@@ -3,32 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WHT D FORK - Admin Login</title>
+    <meta name="theme-color" content="#9b111e">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <title>Wht D Fork | Admin Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/design-system.css">
     <link rel="stylesheet" href="../css/login.css">
 </head>
-<body>
-    <div class="login-container">
-        <div class="login-header">
-            <h2>WHT D FORK</h2>
-            <p>Admin Panel Access</p>
-        </div>
-        
-        <form id="loginForm">
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" placeholder="brother@gmail.com" required autocomplete="email">
+<body class="paper-bg">
+    <div class="login-shell">
+        <!-- Editorial Brand Visual Panel -->
+        <aside class="login-visual" aria-hidden="true">
+            <img src="../images/Cover.JPG" alt="" class="login-visual-bg">
+            <div class="login-visual-scrim"></div>
+            <div class="login-visual-content">
+                <div class="login-crest">
+                    <img src="../images/logo.png" alt="Wht D Fork logo">
+                    <span>Wht D Fork</span>
+                </div>
+                <div class="login-visual-copy">
+                    <p class="visual-eyebrow">KITCHEN STUDIO CMS</p>
+                    <h1>Manage your digital menu effortlessly.</h1>
+                    <p>Upload fresh menu sheets, update today’s specials, and keep your restaurant showcase always up to date.</p>
+                </div>
             </div>
-            
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+        </aside>
+
+        <!-- Sign-in Form Panel -->
+        <main class="login-container">
+            <div class="login-header">
+                <img src="../images/logo.png" alt="Wht D Fork" class="login-mobile-logo">
+                <p class="login-eyebrow">STAFF ACCESS</p>
+                <h2>Welcome back</h2>
+                <p>Sign in to manage menus, offers, and restaurant settings.</p>
             </div>
-            
-            <div id="errorMessage" class="error-message"></div>
-            
-            <button type="submit" id="loginBtn">Login</button>
-        </form>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="owner@whtdfork.com" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+                        <button type="button" class="toggle-password" id="togglePasswordBtn" aria-label="Show password">
+                            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="errorMessage" class="error-message" role="alert"></div>
+
+                <button type="submit" id="loginBtn" class="btn btn-primary login-submit">Sign In to Admin</button>
+            </form>
+
+            <div class="login-footer-links">
+                <a href="../index.html">← Digital Menu</a>
+                <a href="../home.html">Home Page →</a>
+            </div>
+        </main>
     </div>
+
+    <script>
+        const toggleBtn = document.getElementById("togglePasswordBtn");
+        const pwdInput = document.getElementById("password");
+        if (toggleBtn && pwdInput) {
+            toggleBtn.addEventListener("click", () => {
+                const isPwd = pwdInput.type === "password";
+                pwdInput.type = isPwd ? "text" : "password";
+                toggleBtn.setAttribute("aria-label", isPwd ? "Hide password" : "Show password");
+            });
+        }
+    </script>
 
     <!-- Firebase Auth logic script -->
     <script type="module" src="../js/login.js"></script>

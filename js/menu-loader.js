@@ -1,147 +1,399 @@
 // js/menu-loader.js
 import { db } from "./firebase-config.js";
-import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-// DOM Container
+// DOM Containers
 const menuContainer = document.getElementById("dynamicMenuContainer");
+const pageNavWrap = document.getElementById("menuPageNavWrap");
+const pageNav = document.getElementById("menuPageNav");
+const pageCounter = document.getElementById("menuPageCounter");
 
-// Cache state to track rendered page IDs
+// Lightbox elements
+const lightbox = document.getElementById("menuLightbox");
+const lightboxStage = document.getElementById("lightboxStage");
+const lightboxImg = document.getElementById("lightboxImage");
+const lightboxTitle = document.getElementById("lightboxTitle");
+const lightboxCounter = document.getElementById("lightboxCounter");
+const lightboxZoomLabel = document.getElementById("lightboxZoomLevel");
+const lightboxPrev = document.getElementById("lightboxPrev");
+const lightboxNext = document.getElementById("lightboxNext");
+const lightboxClose = document.getElementById("lightboxClose");
+const lightboxZoomIn = document.getElementById("lightboxZoomIn");
+const lightboxZoomOut = document.getElementById("lightboxZoomOut");
+const lightboxZoomReset = document.getElementById("lightboxZoomReset");
+
+// Cache state
 let renderedPageIds = "";
+let currentPages = [];
+let activeLightboxIndex = 0;
+let zoomScale = 1;
+let scrollSpyObserver = null;
+
 const legacyMenuImages = [
-    "images/menu/1_cover.JPG",
-    "images/menu/2_pizza_menu.JPG",
-    "images/menu/3_momos.JPG",
-    "images/menu/4_drinks.JPG",
-    "images/menu/5_desserts.JPG",
-    "images/menu/6_garlic_bread.JPG",
-    "images/menu/7_thank_you.JPG"
+    { id: "fallback_1", title: "Cover", url: "images/menu/1_cover.JPG" },
+    { id: "fallback_2", title: "Pizzas, Sandwiches & Burgers", url: "images/menu/2_pizza_menu.JPG" },
+    { id: "fallback_3", title: "Momos & Starters", url: "images/menu/3_momos.JPG" },
+    { id: "fallback_4", title: "Drinks & Shakes", url: "images/menu/4_drinks.JPG" },
+    { id: "fallback_5", title: "Desserts", url: "images/menu/5_desserts.JPG" },
+    { id: "fallback_6", title: "Garlic Bread & Sides", url: "images/menu/6_garlic_bread.JPG" },
+    { id: "fallback_7", title: "Thank You", url: "images/menu/7_thank_you.JPG" }
 ];
 
+function hidePageLoader() {
+    const pageLoader = document.getElementById("pageLoader");
+    if (pageLoader) {
+        pageLoader.classList.add("hidden");
+    }
+}
+
 function applyLegacyFallback(image, page, index) {
-    const fallbackUrl = legacyMenuImages[index];
-    if (!fallbackUrl || image.dataset.legacyFallbackApplied === "true") return;
+    const fallback = legacyMenuImages[index];
+    if (!fallback || image.dataset.legacyFallbackApplied === "true") return;
 
     image.dataset.legacyFallbackApplied = "true";
-    image.src = fallbackUrl;
+    image.src = fallback.url;
+    if (currentPages[index]) {
+        currentPages[index].resolvedUrl = fallback.url;
+    }
     console.warn(`// Menu image unavailable for ${page.id}; using local fallback.`);
 }
 
-// Fast real-time listener without network-blocking preloads
+// ---------- Live Announcement Sync ----------
+async function syncOfferBanner() {
+    try {
+        const snap = await getDoc(doc(db, "settings", "site_settings"));
+        if (snap.exists() && snap.data()?.announcement) {
+            const banner = document.getElementById("menuOfferBanner");
+            if (banner) {
+                banner.textContent = snap.data().announcement;
+                banner.classList.add("has-offer");
+            }
+        }
+    } catch (error) {
+        console.warn("// Menu Page: Using local offer announcement.", error);
+    }
+}
+
+// ---------- Lightbox & Zoom Controls ----------
+function applyZoom(scale) {
+    zoomScale = Math.min(2.75, Math.max(1, Number(scale.toFixed(2))));
+    if (lightboxZoomLabel) {
+        lightboxZoomLabel.textContent = `${Math.round(zoomScale * 100)}%`;
+    }
+    if (!lightboxStage || !lightboxImg) return;
+
+    if (zoomScale <= 1.01) {
+        lightboxStage.classList.remove("is-zoomed");
+        lightboxImg.style.width = "";
+    } else {
+        lightboxStage.classList.add("is-zoomed");
+        const baseWidth = Math.min(window.innerWidth - 48, 900);
+        lightboxImg.style.width = `${Math.round(baseWidth * zoomScale)}px`;
+    }
+}
+
+function updateLightboxSlide(index) {
+    if (!currentPages.length) return;
+    activeLightboxIndex = Math.max(0, Math.min(currentPages.length - 1, index));
+    const page = currentPages[activeLightboxIndex];
+    const displayImg = document.getElementById(page.id);
+    const src = displayImg?.currentSrc || displayImg?.src || page.resolvedUrl || page.url;
+
+    if (lightboxImg) {
+        lightboxImg.src = src;
+        lightboxImg.alt = page.title || `Menu Page ${activeLightboxIndex + 1}`;
+    }
+    if (lightboxTitle) {
+        lightboxTitle.textContent = page.title || `Menu Page ${activeLightboxIndex + 1}`;
+    }
+    if (lightboxCounter) {
+        lightboxCounter.textContent = `${activeLightboxIndex + 1} / ${currentPages.length}`;
+    }
+    if (lightboxPrev) lightboxPrev.disabled = activeLightboxIndex === 0;
+    if (lightboxNext) lightboxNext.disabled = activeLightboxIndex === currentPages.length - 1;
+
+    applyZoom(1);
+    if (lightboxStage) {
+        lightboxStage.scrollTop = 0;
+        lightboxStage.scrollLeft = 0;
+    }
+}
+
+function openLightbox(index) {
+    if (!lightbox || !currentPages.length) return;
+    updateLightboxSlide(index);
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    applyZoom(1);
+    const drawer = document.getElementById("dropdownDrawer");
+    if (!drawer?.classList.contains("active")) {
+        document.body.style.overflow = "";
+    }
+}
+
+function initLightboxEvents() {
+    if (!lightbox) return;
+
+    lightboxClose?.addEventListener("click", closeLightbox);
+    lightboxPrev?.addEventListener("click", () => updateLightboxSlide(activeLightboxIndex - 1));
+    lightboxNext?.addEventListener("click", () => updateLightboxSlide(activeLightboxIndex + 1));
+    lightboxZoomIn?.addEventListener("click", () => applyZoom(zoomScale + 0.4));
+    lightboxZoomOut?.addEventListener("click", () => applyZoom(zoomScale - 0.4));
+    lightboxZoomReset?.addEventListener("click", () => applyZoom(1));
+
+    lightboxImg?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        applyZoom(zoomScale > 1.05 ? 1 : 1.75);
+    });
+
+    lightboxStage?.addEventListener("click", (e) => {
+        if (e.target === lightboxStage) {
+            closeLightbox();
+        }
+    });
+
+    window.addEventListener("keydown", (e) => {
+        if (lightbox.hidden) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowRight") updateLightboxSlide(activeLightboxIndex + 1);
+        else if (e.key === "ArrowLeft") updateLightboxSlide(activeLightboxIndex - 1);
+        else if (e.key === "+" || e.key === "=") applyZoom(zoomScale + 0.4);
+        else if (e.key === "-") applyZoom(zoomScale - 0.4);
+        else if (e.key === "0") applyZoom(1);
+    });
+}
+
+// ---------- Sticky Page Jump Bar & Scroll Spy ----------
+let lastActivePillIndex = -1;
+let scrollSpyBound = false;
+let scrollSpyRaf = null;
+
+function setActivePill(activeIndex, scrollPillIntoView = false) {
+    if (!pageNav || activeIndex === lastActivePillIndex) return;
+    lastActivePillIndex = activeIndex;
+    const pills = pageNav.querySelectorAll(".page-pill");
+    pills.forEach((pill, i) => {
+        const isCurrent = i === activeIndex;
+        pill.classList.toggle("is-active", isCurrent);
+        if (isCurrent && scrollPillIntoView) {
+            pill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+    });
+    if (pageCounter && currentPages.length > 0) {
+        pageCounter.textContent = `${activeIndex + 1} / ${currentPages.length}`;
+    }
+}
+
+function updateActivePageFromScroll() {
+    scrollSpyRaf = null;
+    if (!currentPages.length) return;
+    const stickyOffset = 165;
+    let bestIndex = 0;
+
+    for (let i = 0; i < currentPages.length; i++) {
+        const sheet = document.getElementById(`sheet-${currentPages[i].id}`);
+        if (!sheet) continue;
+        const rect = sheet.getBoundingClientRect();
+        if (rect.top <= stickyOffset) {
+            bestIndex = i;
+        } else {
+            break;
+        }
+    }
+    setActivePill(bestIndex, true);
+}
+
+function renderPageNav(pages) {
+    if (!pageNavWrap || !pageNav) return;
+
+    if (pages.length <= 1) {
+        pageNavWrap.hidden = true;
+        return;
+    }
+
+    pageNavWrap.hidden = false;
+    pageNav.innerHTML = "";
+    lastActivePillIndex = -1;
+
+    pages.forEach((page, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `page-pill${index === 0 ? " is-active" : ""}`;
+        btn.textContent = page.title ? `${index + 1}. ${page.title}` : `Page ${index + 1}`;
+        btn.addEventListener("click", () => {
+            const targetSheet = document.getElementById(`sheet-${page.id}`);
+            if (targetSheet) {
+                targetSheet.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            setActivePill(index, true);
+        });
+        pageNav.appendChild(btn);
+    });
+
+    if (pageCounter) {
+        pageCounter.textContent = `1 / ${pages.length}`;
+    }
+
+    if (!scrollSpyBound) {
+        scrollSpyBound = true;
+        window.addEventListener(
+            "scroll",
+            () => {
+                if (scrollSpyRaf === null) {
+                    scrollSpyRaf = window.requestAnimationFrame(updateActivePageFromScroll);
+                }
+            },
+            { passive: true }
+        );
+    }
+
+    updateActivePageFromScroll();
+}
+
+// Track recent Moments overlay dismissals to prevent mobile ghost click-through into lightbox
+let momentDismissedAt = 0;
+document.addEventListener(
+    "click",
+    (e) => {
+        if (e.target.closest?.(".moment-overlay")) {
+            momentDismissedAt = Date.now();
+        }
+    },
+    true
+);
+
+// ---------- Render Menu Pages ----------
+function renderPages(activePages) {
+    if (!menuContainer) return;
+
+    const currentFootprint = activePages.map(p => `${p.id}_${p.url}_${p.title || ""}`).join("|");
+    if (currentFootprint === renderedPageIds) {
+        return;
+    }
+
+    currentPages = activePages.map((p) => ({ ...p }));
+
+    const loadingBox = document.getElementById("menuLoading");
+    if (loadingBox) loadingBox.remove();
+    hidePageLoader();
+
+    menuContainer.innerHTML = "";
+
+    activePages.forEach((page, index) => {
+        const friendlyIndex = String(index + 1);
+        const paddedNumber = String(index + 1).padStart(2, "0");
+        const pageLabel = page.title || `Menu Page ${friendlyIndex}`;
+
+        const sheet = document.createElement("article");
+        sheet.className = "menu-sheet";
+        sheet.id = `sheet-${page.id}`;
+        sheet.dataset.sheetIndex = String(index);
+
+        const bar = document.createElement("div");
+        bar.className = "menu-sheet-bar";
+        bar.innerHTML = `
+            <span class="menu-sheet-label">
+                <span class="menu-sheet-index">${paddedNumber}</span>
+                <span>${pageLabel}</span>
+            </span>
+        `;
+
+        const zoomBtn = document.createElement("button");
+        zoomBtn.type = "button";
+        zoomBtn.className = "menu-zoom-trigger";
+        zoomBtn.setAttribute("aria-label", `Zoom ${pageLabel}`);
+        zoomBtn.innerHTML = `
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            <span>Zoom</span>
+        `;
+        zoomBtn.addEventListener("click", () => {
+            if (Date.now() - momentDismissedAt < 450) return;
+            openLightbox(index);
+        });
+        bar.appendChild(zoomBtn);
+
+        const frame = document.createElement("div");
+        frame.className = "menu-sheet-frame";
+        frame.addEventListener("click", () => {
+            if (Date.now() - momentDismissedAt < 450) return;
+            openLightbox(index);
+        });
+
+        const img = document.createElement("img");
+        img.id = page.id;
+        img.className = "menu-image";
+        img.src = page.url;
+        img.alt = pageLabel;
+        img.onerror = () => applyLegacyFallback(img, page, index);
+        img.dataset.page = friendlyIndex;
+        img.dataset.pageId = page.id;
+        if (page.title) img.dataset.pageTitle = page.title;
+        img.loading = index === 0 ? "eager" : "lazy";
+
+        frame.appendChild(img);
+        sheet.appendChild(bar);
+        sheet.appendChild(frame);
+        menuContainer.appendChild(sheet);
+    });
+
+    renderedPageIds = currentFootprint;
+    renderPageNav(activePages);
+}
+
+// ---------- Real-time Firestore Listener with Graceful Fallback ----------
 function listenForMenuUpdates() {
     if (!menuContainer) {
         console.error("// Error: Dynamic menu container (#dynamicMenuContainer) not found.");
         return;
     }
 
-    // Edited: Fixed double doc() wrapper bug
+    let hasReceivedSnapshot = false;
+
+    // Fallback safety timer if Firestore is unreachable in offline/restricted environments
+    const fallbackTimer = setTimeout(() => {
+        if (!hasReceivedSnapshot && currentPages.length === 0) {
+            console.warn("// Live menu timed out; rendering local menu sheets.");
+            renderPages(legacyMenuImages);
+        }
+    }, 3500);
+
     const menuDocRef = doc(db, "menu", "dynamic_cards");
 
     onSnapshot(menuDocRef, (docSnap) => {
-        if (docSnap.exists() && docSnap.data().pages) {
-            let pages = docSnap.data().pages;
+        hasReceivedSnapshot = true;
+        clearTimeout(fallbackTimer);
 
-            // Sort pages strictly by order index (0, 1, 2...)
+        if (docSnap.exists() && Array.isArray(docSnap.data().pages)) {
+            const pages = [...docSnap.data().pages];
             pages.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
-            // Filter out pages without valid URLs
             const activePages = pages.filter(page => page.url && page.url.trim() !== "");
 
             if (activePages.length === 0) {
-                menuContainer.innerHTML = `<p style="text-align: center; padding: 40px; color: #888;">No menu pages available at the moment.</p>`;
-                renderedPageIds = "";
-                return;
-            }
-
-            // Create a footprint string to check if layout/order changed
-            const currentFootprint = activePages.map(p => `${p.id}_${p.url}`).join("|");
-            
-            // Skip DOM work if nothing changed
-            if (currentFootprint === renderedPageIds) {
-                console.log("// Menu structure unchanged. Skipping render.");
+                renderPages(legacyMenuImages);
                 return;
             }
 
             console.log(`// Rendering ${activePages.length} pages instantly to DOM.`);
-
-            // Clear loading box if present and hide the full-page loader
-            const loadingBox = document.getElementById("menuLoading");
-            if (loadingBox) {
-                loadingBox.remove();
-            }
-
-            const pageLoader = document.getElementById("pageLoader");
-            if (pageLoader) {
-                pageLoader.classList.add("hidden");
-            }
-
-            // Clean existing missing images
-            const activeIds = new Set(activePages.map(p => p.id));
-            Array.from(menuContainer.children).forEach(child => {
-                if (child.tagName === "IMG" && !activeIds.has(child.id)) {
-                    child.remove();
-                }
-            });
-
-            // Update or append images instantly without blocking JS thread
-            activePages.forEach((page, index) => {
-                let existingImg = document.getElementById(page.id);
-
-                // friendly 1-based page index and metadata attributes
-                const friendlyIndex = String(index + 1);
-
-                if (existingImg) {
-                    if (existingImg.src !== page.url) {
-                        existingImg.src = page.url;
-                        delete existingImg.dataset.legacyFallbackApplied;
-                    }
-                    existingImg.alt = page.title || `Menu Page ${friendlyIndex}`;
-                    existingImg.onerror = () => applyLegacyFallback(existingImg, page, index);
-                    // ensure dataset fields are present for analytics
-                    existingImg.dataset.page = existingImg.dataset.page || friendlyIndex;
-                    existingImg.dataset.pageId = page.id;
-                    if (page.title) existingImg.dataset.pageTitle = page.title;
-                } else {
-                    const newImg = document.createElement("img");
-                    newImg.id = page.id;
-                    newImg.className = "menu-image";
-                    newImg.src = page.url;
-                    newImg.alt = page.title || `Menu Page ${friendlyIndex}`;
-                    newImg.onerror = () => applyLegacyFallback(newImg, page, index);
-                    // expose friendly index and raw id/title to client tracker
-                    newImg.dataset.page = friendlyIndex;
-                    newImg.dataset.pageId = page.id;
-                    if (page.title) newImg.dataset.pageTitle = page.title;
-                    
-                    // First page loads eagerly, subsequent images lazy load as user scrolls
-                    newImg.loading = index === 0 ? "eager" : "lazy";
-
-                    menuContainer.appendChild(newImg);
-                }
-            });
-
-            renderedPageIds = currentFootprint;
-
+            renderPages(activePages);
         } else {
-            menuContainer.innerHTML = `<p style="text-align: center; padding: 40px; color: #888;">Menu content is currently updating.</p>`;
-            renderedPageIds = "";
-
-            const pageLoader = document.getElementById("pageLoader");
-            if (pageLoader) {
-                pageLoader.classList.add("hidden");
-            }
+            renderPages(legacyMenuImages);
         }
     }, (error) => {
-        console.error("// Error fetching live menu updates:", error);
-        menuContainer.innerHTML = `<p style="text-align: center; padding: 40px; color: #dc3545;">Failed to load live menu. Please try again.</p>`;
-
-        const pageLoader = document.getElementById("pageLoader");
-        if (pageLoader) {
-            pageLoader.classList.add("hidden");
-        }
+        hasReceivedSnapshot = true;
+        clearTimeout(fallbackTimer);
+        console.error("// Error fetching live menu updates; using local fallback:", error);
+        renderPages(legacyMenuImages);
     });
 }
 
-// Initialize real-time listener when DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
+    initLightboxEvents();
+    syncOfferBanner();
     listenForMenuUpdates();
 });

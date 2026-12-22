@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#9b111e">
+    <link rel="icon" type="image/png" href="images/logo.png">
     <title>Wht D Fork | Digital Menu</title>
-    <meta name="description" content="Explore the Wht D Fork digital menu for freshly prepared vegetarian pizzas, burgers, momos, pasta, sandwiches and more.">
+    <meta name="description" content="Explore the Wht D Fork digital menu for freshly prepared 100% pure vegetarian pizzas, burgers, momos, pasta, sandwiches and more.">
     <link rel="canonical" href="https://whtdfork.github.io/wtfmenu/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Wht D Fork">
@@ -23,158 +25,283 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-BHCMWL56VN');
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/design-system.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/moments.css">
     <script src="site-config.js" defer></script>
 </head>
-<body>
-
-    <!-- Top Navigation -->
-    <nav class="top-bar">
-
-        <a href="home.html" class="menu-brand" aria-label="Wht D Fork home">
-            <img src="images/logo.png" alt="Wht D Fork logo">
-            <span>
-                <b class="brand-name">Wht D Fork</b>
-                <small>Pure Veg Restaurant</small>
-            </span>
-        </a>
-
-        <div class="menu-header-actions">
-            <a href="home.html" class="visit-btn">Explore us <span>↗</span></a>
-            <button class="menu-icon-btn"
-                    onclick="toggleMenu()"
-                    aria-label="Open Navigation">
-                ☰
-            </button>
-        </div>
-
-    </nav>
-
-    <!-- Navigation Drawer -->
-    <aside class="dropdown-drawer" id="dropdownDrawer">
-
-        <div class="drawer-header">
-
-            <span>Navigation</span>
-
-            <button onclick="toggleMenu()" aria-label="Close Navigation">
-                ✕
-            </button>
-
-        </div>
-
-        <a href="home.html" class="drawer-item">
-            🏠 Home
-        </a>
-
-        <a href="home.html#about" class="drawer-item">
-            ❤️ About Us
-        </a>
-
-        <a href="home.html#gallery" class="drawer-item">
-            📷 Gallery
-        </a>
-
-        <a href="home.html#favourites" class="drawer-item">
-            ⭐ Favourites
-        </a>
-
-        <a href="home.html#visit" class="drawer-item">
-            📍 Find Us
-        </a>
-
-        <a href="home.html#visit" class="drawer-item">
-            ☎ Contact & Hours
-        </a>
-
-        <a id="menuWhatsapp" class="drawer-item" target="_blank" rel="noopener">
-            💬 WhatsApp Us
-        </a>
-
-        <a id="menuInstagram" class="drawer-item" target="_blank" rel="noopener">
-            📷 Instagram
-        </a>
-
-        <a id="menuFacebook" class="drawer-item" target="_blank" rel="noopener">
-            👍 Facebook
-        </a>
-
-        <a id="menuYoutube" class="drawer-item" target="_blank" rel="noopener">
-            ▶ YouTube
-        </a>
-
-        <a id="menuMap" class="drawer-item" target="_blank" rel="noopener">
-            📍 Get Directions
-        </a>
-
-    </aside>
+<body class="paper-bg">
 
     <!-- Page Loader Animation -->
     <div id="pageLoader" class="page-loader">
-        <img src="media/animation/whtdfork_loading.svg" alt="Loading animation" />
-        <p>Preparing your menu...</p>
+        <div class="page-loader-inner">
+            <img src="media/animation/whtdfork_loading.svg" alt="Loading animation" />
+            <p>Preparing your menu...</p>
+        </div>
     </div>
 
-    <!-- Page Header -->
-    <header class="header">
+    <!-- Live Offer Ribbon -->
+    <div class="offer-ribbon" id="menuOfferBanner" aria-live="polite"></div>
 
-        <div class="header-content">
+    <!-- Top Navigation -->
+    <nav class="top-bar" aria-label="Menu navigation">
+        <a href="home.html" class="menu-brand" aria-label="Wht D Fork home">
+            <img src="images/logo.png" alt="Wht D Fork logo">
+            <span class="menu-brand-text">
+                <b class="brand-name">Wht D Fork</b>
+                <small>Pure Veg Kitchen</small>
+            </span>
+        </a>
 
-            <p class="hero-tagline">
-                Happiness in Every Bite
-            </p>
-
-            <p class="hero-description">
-                Scan • Browse • Enjoy
-            </p>
-
+        <div class="top-nav-links" aria-label="Primary pages">
+            <a href="home.html" class="top-nav-link">Home</a>
+            <a href="index.html" class="top-nav-link is-active" aria-current="page">Menu</a>
+            <a href="home.html#favourites" class="top-nav-link">Favourites</a>
+            <a href="home.html#visit" class="top-nav-link">Visit Us</a>
         </div>
 
+        <div class="menu-header-actions">
+            <a href="home.html" class="visit-btn">
+                <span>Our Story</span>
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <button class="menu-icon-btn"
+                    id="drawerToggleBtn"
+                    onclick="toggleMenu()"
+                    aria-label="Open Navigation"
+                    aria-expanded="false">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Drawer Scrim -->
+    <div class="drawer-scrim" id="drawerScrim" onclick="closeMenu()"></div>
+
+    <!-- Navigation Drawer -->
+    <aside class="dropdown-drawer" id="dropdownDrawer" aria-label="Slide-out navigation">
+        <div class="drawer-header">
+            <div class="drawer-brand">
+                <img src="images/logo.png" alt="">
+                <div>
+                    <strong>Wht D Fork</strong>
+                    <small>Pure Veg Restaurant</small>
+                </div>
+            </div>
+            <button onclick="closeMenu()" aria-label="Close Navigation" class="drawer-close-btn">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <p class="drawer-section-label">Explore</p>
+            <a href="home.html" class="drawer-item">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>Home</span>
+            </a>
+            <a href="index.html" class="drawer-item is-current">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                <span>Digital Menu</span>
+            </a>
+            <a href="home.html#about" class="drawer-item">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span>About Us</span>
+            </a>
+            <a href="home.html#favourites" class="drawer-item">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Favourites</span>
+            </a>
+            <a href="home.html#gallery" class="drawer-item">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>Gallery</span>
+            </a>
+            <a href="home.html#visit" class="drawer-item">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Find Us &amp; Hours</span>
+            </a>
+
+            <p class="drawer-section-label">Connect</p>
+            <a id="menuWhatsapp" class="drawer-item" target="_blank" rel="noopener">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>WhatsApp Us</span>
+            </a>
+            <a id="menuMap" class="drawer-item" target="_blank" rel="noopener">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <span>Get Directions</span>
+            </a>
+            <a id="menuInstagram" class="drawer-item" target="_blank" rel="noopener">
+                <span>Instagram</span>
+            </a>
+            <a id="menuFacebook" class="drawer-item" target="_blank" rel="noopener">
+                <span>Facebook</span>
+            </a>
+            <a id="menuYoutube" class="drawer-item" target="_blank" rel="noopener">
+                <span>YouTube</span>
+            </a>
+
+            <div class="drawer-divider"></div>
+            <a href="admin/login.html" class="drawer-item drawer-admin-link">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Staff Admin</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Editorial Menu Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="menu-veg-line">
+                <span class="veg-mark" aria-hidden="true"><span></span></span>
+                <span>100% Pure Vegetarian</span>
+                <span class="dot-sep" aria-hidden="true">·</span>
+                <span>Freshly Made to Order</span>
+            </div>
+            <h1 class="hero-tagline">Happiness in Every Bite</h1>
+            <p class="hero-description">
+                Browse our complete menu below. Tap any page to zoom in for a closer look.
+            </p>
+        </div>
     </header>
+
+    <!-- Sticky Page Jump Bar (auto-populated by menu-loader.js) -->
+    <div class="menu-page-nav-wrap" id="menuPageNavWrap" hidden>
+        <div class="menu-page-nav-inner">
+            <div class="menu-page-pills" id="menuPageNav" role="navigation" aria-label="Jump to menu page"></div>
+            <span class="menu-page-counter" id="menuPageCounter" aria-live="polite">1 / 1</span>
+        </div>
+    </div>
 
     <!-- Dynamic Digital Menu Container -->
     <main class="menu-container" id="dynamicMenuContainer">
-       <div id="menuLoading" style="text-align: center; padding: 40px; color: #666;">
-          <p>Loading digital menu...</p>
-       </div>
-
+        <div id="menuLoading" class="menu-skeleton-stack" aria-label="Loading menu pages">
+            <div class="menu-skeleton-card">
+                <div class="menu-skeleton-shimmer"></div>
+                <p>Loading fresh menu pages...</p>
+            </div>
+        </div>
     </main>
 
+    <!-- Compact Menu Footer -->
+    <footer class="menu-footer">
+        <div class="menu-footer-inner">
+            <div class="menu-footer-brand">
+                <img src="images/logo.png" alt="Wht D Fork">
+                <div>
+                    <strong class="footer-brand-name">Wht D Fork</strong>
+                    <p>Pure Veg Kitchen · Freshly crafted every day</p>
+                </div>
+            </div>
+            <div class="menu-footer-actions">
+                <a href="home.html" class="btn btn-secondary">Visit Home Page</a>
+                <a id="footerOrderWhatsapp" class="btn btn-primary" target="_blank" rel="noopener">Order on WhatsApp</a>
+            </div>
+        </div>
+        <div class="menu-footer-bottom">
+            <span>© <span id="menuYear"></span> Wht D Fork. All rights reserved.</span>
+            <a href="admin/login.html" class="admin-subtle-link">Admin Portal</a>
+        </div>
+    </footer>
+
+    <!-- Floating Quick Actions -->
+    <div class="floating-dock" aria-label="Quick actions">
+        <button id="scrollTopBtn" class="dock-btn dock-top" type="button" aria-label="Scroll to top" hidden>
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
+        <a id="floatingWhatsappBtn" class="dock-btn dock-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Order</span>
+        </a>
+    </div>
+
+    <!-- Interactive Fullscreen Menu Lightbox with Zoom -->
+    <div id="menuLightbox" class="menu-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed menu page" hidden>
+        <div class="lightbox-toolbar">
+            <div class="lightbox-meta">
+                <span id="lightboxTitle">Menu Page 1</span>
+                <span id="lightboxCounter" class="lightbox-counter">1 / 1</span>
+            </div>
+            <div class="lightbox-controls">
+                <button type="button" id="lightboxZoomOut" class="lightbox-tool-btn" aria-label="Zoom out">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
+                <span id="lightboxZoomLevel" class="lightbox-zoom-label">100%</span>
+                <button type="button" id="lightboxZoomIn" class="lightbox-tool-btn" aria-label="Zoom in">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
+                <button type="button" id="lightboxZoomReset" class="lightbox-tool-btn lightbox-reset-btn" aria-label="Reset zoom">Fit</button>
+                <button type="button" id="lightboxClose" class="lightbox-tool-btn lightbox-close" aria-label="Close zoom view">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <button type="button" id="lightboxPrev" class="lightbox-nav lightbox-prev" aria-label="Previous menu page">
+            <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+
+        <div class="lightbox-stage" id="lightboxStage">
+            <img id="lightboxImage" src="" alt="Zoomed menu page">
+        </div>
+
+        <button type="button" id="lightboxNext" class="lightbox-nav lightbox-next" aria-label="Next menu page">
+            <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+    </div>
+
     <script>
-
         const drawer = document.getElementById("dropdownDrawer");
+        const scrim = document.getElementById("drawerScrim");
+        const toggleBtn = document.getElementById("drawerToggleBtn");
 
-        function toggleMenu() {
-            drawer.classList.toggle("active");
+        function openMenu() {
+            drawer.classList.add("active");
+            scrim.classList.add("active");
+            if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "true");
+            document.body.style.overflow = "hidden";
         }
 
-        document.addEventListener("click", function(event) {
-
-            const clickedMenuButton = event.target.closest(".menu-icon-btn");
-
-            if (clickedMenuButton) {
-                return;
+        function closeMenu() {
+            drawer.classList.remove("active");
+            scrim.classList.remove("active");
+            if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+            if (document.getElementById("menuLightbox")?.hidden !== false) {
+                document.body.style.overflow = "";
             }
+        }
 
-            if (!drawer.contains(event.target)) {
-                drawer.classList.remove("active");
+        function toggleMenu() {
+            if (drawer.classList.contains("active")) {
+                closeMenu();
+            } else {
+                openMenu();
             }
-
-        });
+        }
 
         window.addEventListener("keydown", function(event) {
-
-            if (event.key === "Escape") {
-                drawer.classList.remove("active");
+            if (event.key === "Escape" && drawer.classList.contains("active")) {
+                closeMenu();
             }
-
         });
 
         window.addEventListener("DOMContentLoaded", function() {
+            const yearEl = document.getElementById("menuYear");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            const scrollTopBtn = document.getElementById("scrollTopBtn");
+            if (scrollTopBtn) {
+                window.addEventListener("scroll", () => {
+                    scrollTopBtn.hidden = window.scrollY < 420;
+                }, { passive: true });
+                scrollTopBtn.addEventListener("click", () => {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                });
+            }
+
             const config = window.SITE_CONFIG;
             if (!config) return;
             const socialIcons = {
@@ -182,22 +309,46 @@
                 Facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-3.1 0-5 1.9-5 5v3H6v4h3v5h4v-5h3l1-4h-4V9c0-.7.3-1 1-1Z"></path></svg>',
                 YouTube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 7.2a2.7 2.7 0 0 0-1.9-1.9C17.7 5 12 5 12 5s-5.7 0-7.3.3A2.7 2.7 0 0 0 2.8 7.2 28 28 0 0 0 2.5 12c0 1.6.1 3.2.3 4.8a2.7 2.7 0 0 0 1.9 1.9C6.3 19 12 19 12 19s5.7 0 7.3-.3a2.7 2.7 0 0 0 1.9-1.9c.2-1.6.3-3.2.3-4.8 0-1.6-.1-3.2-.3-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"></path></svg>'
             };
+
             document.title = `${config.name} | Digital Menu`;
-            document.querySelector(".brand-name").textContent = config.name;
-            document.getElementById("menuWhatsapp").href = `https://wa.me/${config.whatsappNumber}`;
-            document.getElementById("menuInstagram").href = config.socials.Instagram;
-            document.getElementById("menuFacebook").href = config.socials.Facebook;
-            document.getElementById("menuYoutube").href = config.socials.YouTube;
-            document.getElementById("menuMap").href = config.mapUrl;
-            document.getElementById("menuInstagram").innerHTML = `${socialIcons.Instagram}<span>Instagram</span>`;
-            document.getElementById("menuFacebook").innerHTML = `${socialIcons.Facebook}<span>Facebook</span>`;
-            document.getElementById("menuYoutube").innerHTML = `${socialIcons.YouTube}<span>YouTube</span>`;
+            const brandEl = document.querySelector(".brand-name");
+            if (brandEl) brandEl.textContent = config.name;
+            const footerBrandEl = document.querySelector(".footer-brand-name");
+            if (footerBrandEl) footerBrandEl.textContent = config.name;
+
+            const offerBanner = document.getElementById("menuOfferBanner");
+            if (offerBanner && config.announcement) {
+                offerBanner.textContent = config.announcement;
+                offerBanner.classList.add("has-offer");
+            }
+
+            const whatsappUrl = `https://wa.me/${config.whatsappNumber}`;
+            const menuWa = document.getElementById("menuWhatsapp");
+            if (menuWa) menuWa.href = whatsappUrl;
+            const floatWa = document.getElementById("floatingWhatsappBtn");
+            if (floatWa) floatWa.href = whatsappUrl;
+            const footerWa = document.getElementById("footerOrderWhatsapp");
+            if (footerWa) footerWa.href = whatsappUrl;
+
+            const menuIg = document.getElementById("menuInstagram");
+            if (menuIg) {
+                menuIg.href = config.socials.Instagram;
+                menuIg.innerHTML = `${socialIcons.Instagram}<span>Instagram</span>`;
+            }
+            const menuFb = document.getElementById("menuFacebook");
+            if (menuFb) {
+                menuFb.href = config.socials.Facebook;
+                menuFb.innerHTML = `${socialIcons.Facebook}<span>Facebook</span>`;
+            }
+            const menuYt = document.getElementById("menuYoutube");
+            if (menuYt) {
+                menuYt.href = config.socials.YouTube;
+                menuYt.innerHTML = `${socialIcons.YouTube}<span>YouTube</span>`;
+            }
+            const menuMap = document.getElementById("menuMap");
+            if (menuMap) menuMap.href = config.mapUrl;
         });
 
-    </script>
-
-    <!-- Hide page loader once the static page has finished loading -->
-    <script>
         window.addEventListener("load", () => {
             const pageLoader = document.getElementById("pageLoader");
             if (pageLoader) {
@@ -205,14 +356,14 @@
             }
         });
     </script>
-<script type="module" src="js/menu-loader.js"></script>
-<script type="module" src="js/moments.js"></script>
 
-<script type="module">
-    import("./js/customer-event.js").catch(error => {
-        console.error("// MENU_SCAN module import failed:", error);
-    });
-</script>
+    <script type="module" src="js/menu-loader.js"></script>
+    <script type="module" src="js/moments.js"></script>
+    <script type="module">
+        import("./js/customer-event.js").catch(error => {
+            console.error("// MENU_SCAN module import failed:", error);
+        });
+    </script>
 
 </body>
 </html>

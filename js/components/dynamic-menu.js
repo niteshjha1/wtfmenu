@@ -31,6 +31,7 @@ async function savePagesToFirestore() {
         const pagesToSave = autoIndexPages(menuPages).map(page => ({
             id: page.id,
             order: page.order,
+            title: page.title || "",
             url: page.url || "",
             storagePath: page.storagePath || "",
             uploadedBy: page.uploadedBy || "",
@@ -58,6 +59,7 @@ export async function loadDynamicMenu() {
             const normalizedPages = rawPages.map((page) => ({
                 id: page.id || `page_${Date.now()}`,
                 order: typeof page.order === "number" ? page.order : 0,
+                title: page.title || "",
                 url: page.url || "",
                 storagePath: page.storagePath || "",
                 uploadedBy: page.uploadedBy || "",
@@ -69,7 +71,7 @@ export async function loadDynamicMenu() {
             console.log(`// Dynamic menu loaded with ${menuPages.length} pages.`);
         } else {
             menuPages = [
-                { id: "page_1", order: 0, url: "", storagePath: "", uploadedBy: "", uploadedAt: "" }
+                { id: "page_1", order: 0, title: "", url: "", storagePath: "", uploadedBy: "", uploadedAt: "" }
             ];
             console.log("// No dynamic cards document found in Firestore. Created default cover card.");
             await savePagesToFirestore();
@@ -81,6 +83,14 @@ export async function loadDynamicMenu() {
     }
 }
 
+function escapeAttr(val) {
+    return String(val || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+
 function renderMenuGrid() {
     const gridContainer = document.getElementById("menuGridContainer");
     if (!gridContainer) return;
@@ -88,55 +98,103 @@ function renderMenuGrid() {
     menuPages = autoIndexPages(menuPages);
 
     gridContainer.innerHTML = menuPages.map((page, index) => `
-        <div class="menu-card" id="card-${page.id}" style="border: 1px solid #ddd; padding: 16px; border-radius: 8px; background: #fff;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <span style="font-size: 0.85rem; background: #007bff; color: #fff; padding: 3px 8px; border-radius: 4px; font-weight: bold;">Slot ${index + 1}</span>
-                    <select onchange="window.movePage('${page.id}', parseInt(this.value))" style="font-size: 0.8rem; padding: 3px; border-radius: 4px; border: 1px solid #ccc;">
+        <article class="menu-card" id="card-${page.id}"
+            ondragover="window.handleCardDragOver(event, '${page.id}')"
+            ondragleave="window.handleCardDragLeave(event, '${page.id}')"
+            ondrop="window.handleCardDrop(event, '${page.id}')">
+
+            <div class="menu-card-top">
+                <div class="menu-slot-controls">
+                    <span class="slot-badge">Page ${index + 1}</span>
+                    <button type="button" class="slot-move-btn" title="Move earlier" ${index === 0 ? "disabled" : ""} onclick="window.movePage('${page.id}', ${index - 1})">↑</button>
+                    <button type="button" class="slot-move-btn" title="Move later" ${index === menuPages.length - 1 ? "disabled" : ""} onclick="window.movePage('${page.id}', ${index + 1})">↓</button>
+                    <select class="slot-order-select" aria-label="Change page position" onchange="window.movePage('${page.id}', parseInt(this.value, 10))">
                         ${menuPages.map((_, targetIndex) => `
                             <option value="${targetIndex}" ${targetIndex === index ? "selected" : ""}>
-                                Move to Position ${targetIndex + 1}
+                                Pos ${targetIndex + 1}
                             </option>
                         `).join('')}
                     </select>
                 </div>
-                
-                ${menuPages.length > 1 ? `<button onclick="window.deletePage('${page.id}')" style="color: #dc3545; border: none; background: none; cursor: pointer; font-weight: bold;">🗑️ Delete</button>` : ''}
+
+                ${menuPages.length > 1 ? `<button type="button" class="slot-delete-btn" onclick="window.deletePage('${page.id}')">Delete</button>` : ''}
             </div>
 
-            <div class="image-preview" style="min-height: 160px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; border: 1px dashed #ccc; border-radius: 6px; overflow: hidden; cursor: pointer;" onclick="window.openImageModal('${page.url}')">
-                ${page.url ? `<img src="${page.url}" alt="Slot ${index + 1}" style="width: 100%; height: 160px; object-fit: cover; transition: transform 0.2s;" title="Click to view full screen" />` : '<span class="placeholder-text" style="color: #6c757d;">No image uploaded (Click Choose Image)</span>'}
+            <input
+                type="text"
+                class="menu-title-input"
+                id="title-${page.id}"
+                value="${escapeAttr(page.title)}"
+                placeholder="Optional label (e.g. Pizzas, Momos, Drinks)"
+                onchange="window.updatePageTitle('${page.id}', this.value)"
+            />
+
+            <div class="image-preview" onclick="${page.url ? `window.openImageModal('${page.url}')` : `document.getElementById('file-${page.id}').click()`}">
+                ${page.url
+                    ? `<img src="${page.url}" alt="${escapeAttr(page.title || `Menu Page ${index + 1}`)}" title="Click to preview full screen" />`
+                    : `<div class="drop-hint"><strong>Drop menu image here</strong>or click to browse</div>`}
             </div>
 
-            <div class="card-meta" style="margin: 10px 0; font-size: 0.85rem; color: #555;">
-                ${page.uploadedBy ? `<small>By: ${page.uploadedBy}<br>Date:${page.uploadedAt}</small>` : '<small>Status: Empty slot</small>'}
+            <div class="card-meta">
+                ${page.uploadedBy
+                    ? `Uploaded by ${escapeAttr(page.uploadedBy)}<br>${escapeAttr(page.uploadedAt)}`
+                    : `Empty slot — drop or pick a menu image to publish`}
             </div>
 
-            <div class="card-actions" style="display: flex; gap: 8px;">
-                <input type="file" id="file-${page.id}" accept="image/*" class="file-input" style="display: none;" onchange="window.handleFileSelect('${page.id}', event)" />
-                <button class="upload-btn" onclick="document.getElementById('file-${page.id}').click()" style="padding: 6px 12px; cursor: pointer;">Choose Image</button>
-                <button class="save-btn" id="btn-${page.id}" disabled onclick="window.uploadPageImage('${page.id}')" style="padding: 6px 12px; cursor: pointer;">Replace & Save</button>
+            <div class="card-actions">
+                <input type="file" id="file-${page.id}" accept="image/*" class="file-input" onchange="window.handleFileSelect('${page.id}', event)" />
+                <button type="button" class="upload-btn" onclick="document.getElementById('file-${page.id}').click()">Choose Image</button>
+                <button type="button" class="save-btn" id="btn-${page.id}" disabled onclick="window.uploadPageImage('${page.id}')">Save &amp; Publish</button>
             </div>
-            <div class="status-msg" id="status-${page.id}" style="font-size: 0.8rem; margin-top: 6px; color: #28a745;"></div>
-        </div>
+            <div class="status-msg" id="status-${page.id}"></div>
+        </article>
     `).join("");
 
     const addBtn = document.getElementById("addPageBtn");
     if (addBtn) {
         addBtn.disabled = menuPages.length >= MAX_PAGES;
-        addBtn.textContent = menuPages.length >= MAX_PAGES ? `Max Limit Reached (${MAX_PAGES}/${MAX_PAGES})` : `＋ Add New Page (${menuPages.length}/${MAX_PAGES})`;
+        addBtn.textContent = menuPages.length >= MAX_PAGES
+            ? `Max Limit Reached (${MAX_PAGES}/${MAX_PAGES})`
+            : `+ Add New Page (${menuPages.length}/${MAX_PAGES})`;
         addBtn.style.opacity = menuPages.length >= MAX_PAGES ? "0.6" : "1";
         addBtn.style.cursor = menuPages.length >= MAX_PAGES ? "not-allowed" : "pointer";
     }
 }
 
-// Global Window Handlers for inline HTML onclick binding
+function previewSelectedFile(pageId, file) {
+    if (!file || !file.type.startsWith("image/")) return;
+
+    selectedFiles[pageId] = file;
+    const saveBtn = document.getElementById(`btn-${pageId}`);
+    const statusMsg = document.getElementById(`status-${pageId}`);
+    if (saveBtn) saveBtn.disabled = false;
+    if (statusMsg) {
+        statusMsg.classList.remove("error");
+        statusMsg.textContent = "Image ready — click Save & Publish";
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const cardElement = document.getElementById(`card-${pageId}`);
+        if (cardElement) {
+            const previewContainer = cardElement.querySelector(".image-preview");
+            if (previewContainer) {
+                previewContainer.innerHTML = `<img src="${e.target.result}" title="Click to preview full screen" />`;
+                previewContainer.onclick = () => window.openImageModal(e.target.result);
+            }
+        }
+    };
+    reader.readAsDataURL(file);
+}
+
+// Global Window Handlers
 window.addPage = async function() {
     if (menuPages.length >= MAX_PAGES) return;
 
     const newPage = {
         id: `page_${Date.now()}`,
         order: menuPages.length,
+        title: "",
         url: "",
         storagePath: "",
         uploadedBy: "",
@@ -150,9 +208,23 @@ window.addPage = async function() {
     renderMenuGrid();
 };
 
+window.updatePageTitle = async function(pageId, newTitle) {
+    const page = menuPages.find(p => p.id === pageId);
+    if (!page) return;
+    page.title = (newTitle || "").trim();
+    if (typeof window.savePagesToFirestore === "function") {
+        await window.savePagesToFirestore();
+    }
+    const statusMsg = document.getElementById(`status-${pageId}`);
+    if (statusMsg) {
+        statusMsg.classList.remove("error");
+        statusMsg.textContent = "Label saved!";
+    }
+};
+
 window.movePage = async function(pageId, newIndex) {
     const currentIndex = menuPages.findIndex(p => p.id === pageId);
-    if (currentIndex === -1 || newIndex === currentIndex) return;
+    if (currentIndex === -1 || newIndex < 0 || newIndex >= menuPages.length || newIndex === currentIndex) return;
 
     const [movedPage] = menuPages.splice(currentIndex, 1);
     menuPages.splice(newIndex, 0, movedPage);
@@ -180,26 +252,28 @@ window.deletePage = async function(pageId) {
     renderMenuGrid();
 };
 
+window.handleCardDragOver = function(event, pageId) {
+    event.preventDefault();
+    const card = document.getElementById(`card-${pageId}`);
+    if (card) card.classList.add("is-dragover");
+};
+
+window.handleCardDragLeave = function(event, pageId) {
+    const card = document.getElementById(`card-${pageId}`);
+    if (card) card.classList.remove("is-dragover");
+};
+
+window.handleCardDrop = function(event, pageId) {
+    event.preventDefault();
+    const card = document.getElementById(`card-${pageId}`);
+    if (card) card.classList.remove("is-dragover");
+    const file = event.dataTransfer?.files?.[0];
+    if (file) previewSelectedFile(pageId, file);
+};
+
 window.handleFileSelect = function(pageId, event) {
     const file = event.target.files[0];
-    if (file) {
-        selectedFiles[pageId] = file;
-        const saveBtn = document.getElementById(`btn-${pageId}`);
-        if (saveBtn) saveBtn.disabled = false;
-
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            const cardElement = document.getElementById(`card-${pageId}`);
-            if (cardElement) {
-                const previewContainer = cardElement.querySelector(".image-preview");
-                if (previewContainer) {
-                    previewContainer.innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 160px; object-fit: cover;" title="Click to view full screen" />`;
-                    previewContainer.onclick = () => window.openImageModal(e.target.result);
-                }
-            }
-        };
-        reader.readAsDataURL(file);
-    }
+    if (file) previewSelectedFile(pageId, file);
 };
 
 window.uploadPageImage = async function(pageId) {
@@ -210,14 +284,25 @@ window.uploadPageImage = async function(pageId) {
     const saveBtn = document.getElementById(`btn-${pageId}`);
     const statusMsg = document.getElementById(`status-${pageId}`);
     if (saveBtn) saveBtn.disabled = true;
-    if (statusMsg) statusMsg.textContent = "Uploading...";
+    if (statusMsg) {
+        statusMsg.classList.remove("error");
+        statusMsg.textContent = "Uploading...";
+    }
 
     const page = menuPages.find(p => p.id === pageId);
     if (!page) {
         console.error("// Error: page not found for upload", pageId);
-        if (statusMsg) statusMsg.textContent = "Upload failed.";
+        if (statusMsg) {
+            statusMsg.classList.add("error");
+            statusMsg.textContent = "Upload failed.";
+        }
         if (saveBtn) saveBtn.disabled = false;
         return;
+    }
+
+    const titleInput = document.getElementById(`title-${pageId}`);
+    if (titleInput) {
+        page.title = titleInput.value.trim();
     }
 
     if (page.storagePath) {
@@ -240,12 +325,15 @@ window.uploadPageImage = async function(pageId) {
 
         await savePagesToFirestore();
 
-        if (statusMsg) statusMsg.textContent = "Saved successfully!";
+        if (statusMsg) statusMsg.textContent = "Saved & published!";
         selectedFiles[pageId] = null;
         renderMenuGrid();
     } catch (error) {
         console.error("// Error uploading image:", error);
-        if (statusMsg) statusMsg.textContent = "Upload failed.";
+        if (statusMsg) {
+            statusMsg.classList.add("error");
+            statusMsg.textContent = "Upload failed.";
+        }
     } finally {
         if (saveBtn) saveBtn.disabled = false;
     }
