@@ -36,8 +36,12 @@ async function syncMenuPreviewFan() {
         const imgs = fanContainer.querySelectorAll("img");
         pages.forEach((page, i) => {
           if (imgs[i]) {
-            imgs[i].src = page.url;
-            imgs[i].alt = page.title || `Wht D Fork menu page ${i + 1}`;
+            const preload = new Image();
+            preload.onload = () => {
+              imgs[i].src = page.url;
+              imgs[i].alt = page.title || `Wht D Fork menu page ${i + 1}`;
+            };
+            preload.src = page.url;
           }
         });
       }

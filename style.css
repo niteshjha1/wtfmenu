@@ -145,8 +145,8 @@ body {
 }
 
 .menu-icon-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -235,8 +235,8 @@ body {
 }
 
 .drawer-close-btn {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.08);
@@ -328,15 +328,20 @@ body {
 
 .menu-veg-line {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 4px 8px;
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--herb);
   margin-bottom: 10px;
+}
+
+.menu-veg-line > span {
+  white-space: nowrap;
 }
 
 .veg-mark {
@@ -419,7 +424,8 @@ body {
   color: var(--ink-secondary);
   font-size: 0.8rem;
   font-weight: 600;
-  padding: 7px 14px;
+  min-height: 38px;
+  padding: 8px 14px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: all var(--duration-fast) ease;
@@ -514,9 +520,10 @@ body {
   border: 1px solid var(--border-warm);
   background: var(--bg-parchment);
   color: var(--ink-secondary);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  padding: 6px 12px;
+  min-height: 38px;
+  padding: 8px 14px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: all var(--duration-fast) ease;
@@ -655,9 +662,9 @@ body {
 }
 
 .lightbox-tool-btn {
-  height: 38px;
-  min-width: 38px;
-  padding: 0 10px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.08);
@@ -686,6 +693,7 @@ body {
 }
 
 .lightbox-stage {
+  position: relative;
   flex: 1;
   overflow: auto;
   display: flex;
@@ -693,6 +701,23 @@ body {
   justify-content: center;
   padding: 24px;
   cursor: zoom-in;
+}
+
+.lightbox-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffaf0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.lightbox-loading[hidden] {
+  display: none;
 }
 
 .lightbox-stage.is-zoomed {
@@ -754,7 +779,7 @@ body {
 .menu-footer {
   background: var(--bg-espresso);
   color: var(--ink-inverse);
-  padding: 40px clamp(18px, 5vw, 60px) 24px;
+  padding: 40px clamp(18px, 5vw, 60px) 136px;
   margin-top: auto;
 }
 
@@ -825,8 +850,12 @@ body {
 }
 
 .admin-subtle-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 4px;
   color: var(--ink-inverse-muted);
-  opacity: 0.75;
+  opacity: 0.8;
   transition: opacity 0.2s ease, color 0.2s ease;
 }
 
@@ -965,8 +994,15 @@ body {
   }
 
   .visit-btn {
-    padding: 7px 12px;
+    padding: 8px 13px;
+    min-height: 40px;
     font-size: 0.8rem;
+  }
+
+  .menu-veg-line {
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    gap: 4px 6px;
   }
 
   .menu-container {
@@ -986,8 +1022,8 @@ body {
   }
 
   .lightbox-nav {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 
   .lightbox-prev { left: 8px; }
@@ -1006,5 +1042,11 @@ body {
     width: 48px;
     height: 48px;
     padding: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .menu-veg-line .dot-sep {
+    display: none;
   }
 }

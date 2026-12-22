@@ -12,6 +12,7 @@ const pageCounter = document.getElementById("menuPageCounter");
 const lightbox = document.getElementById("menuLightbox");
 const lightboxStage = document.getElementById("lightboxStage");
 const lightboxImg = document.getElementById("lightboxImage");
+const lightboxLoading = document.getElementById("lightboxLoading");
 const lightboxTitle = document.getElementById("lightboxTitle");
 const lightboxCounter = document.getElementById("lightboxCounter");
 const lightboxZoomLabel = document.getElementById("lightboxZoomLevel");
@@ -96,12 +97,37 @@ function updateLightboxSlide(index) {
     if (!currentPages.length) return;
     activeLightboxIndex = Math.max(0, Math.min(currentPages.length - 1, index));
     const page = currentPages[activeLightboxIndex];
-    const displayImg = document.getElementById(page.id);
-    const src = displayImg?.currentSrc || displayImg?.src || page.resolvedUrl || page.url;
+    const displayImg = menuContainer?.querySelector(`img[data-page="${activeLightboxIndex + 1}"]`) || document.getElementById(page.id);
+    const loadedDisplaySrc =
+        displayImg && displayImg.complete && displayImg.naturalWidth > 0
+            ? (displayImg.currentSrc || displayImg.src)
+            : "";
+    const src = page.resolvedUrl || loadedDisplaySrc || page.url;
 
     if (lightboxImg) {
-        lightboxImg.src = src;
+        const expectedSrc = src;
         lightboxImg.alt = page.title || `Menu Page ${activeLightboxIndex + 1}`;
+        lightboxImg.onload = () => {
+            if (lightboxLoading) lightboxLoading.hidden = true;
+            lightboxImg.style.opacity = "1";
+        };
+        lightboxImg.onerror = () => {
+            const fallback = legacyMenuImages[activeLightboxIndex];
+            if (fallback && lightboxImg.dataset.fallbackSrc !== fallback.url) {
+                lightboxImg.dataset.fallbackSrc = fallback.url;
+                lightboxImg.src = fallback.url;
+            } else if (lightboxLoading) {
+                lightboxLoading.hidden = true;
+            }
+        };
+        lightboxImg.dataset.fallbackSrc = "";
+        if (lightboxLoading) lightboxLoading.hidden = false;
+        lightboxImg.style.opacity = "0";
+        lightboxImg.src = expectedSrc;
+        if (lightboxImg.complete && lightboxImg.naturalWidth > 0) {
+            if (lightboxLoading) lightboxLoading.hidden = true;
+            lightboxImg.style.opacity = "1";
+        }
     }
     if (lightboxTitle) {
         lightboxTitle.textContent = page.title || `Menu Page ${activeLightboxIndex + 1}`;
