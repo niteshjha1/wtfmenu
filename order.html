@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Order Online · Wht D Fork</title>
+    <meta name="theme-color" content="#fff9ee" />
+    <link rel="icon" href="images/favicon-32.png" />
+    <link rel="stylesheet" href="order/style.css" />
+    <script src="site-config.js"></script>
+    <script type="module" src="order/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="index.html"><img src="images/logo.png" alt="" />Wht D Fork</a
+      ><span>◉ Pure Veg</span>
+    </header>
+    <main>
+      <section id="browse">
+        <div class="tools">
+          <input
+            id="search"
+            type="search"
+            placeholder="Search dishes or categories"
+            aria-label="Search dishes or categories"
+          />
+          <nav aria-label="Categories" id="categories"></nav>
+        </div>
+        <small id="status" role="status">Loading today’s menu…</small>
+        <div id="products"></div>
+        <footer id="dock" hidden><button id="review"></button></footer>
+      </section>
+      <section id="cart" hidden>
+        <button class="back">← Menu</button>
+        <h1>Your cart</h1>
+        <div id="lines"></div>
+        <button class="back">＋ Add more items</button>
+        <form id="details">
+          <label
+            >Cooking instructions (optional)<textarea
+              name="notes"
+              maxlength="180"
+              rows="2"
+              placeholder="Less spicy, no onions…"
+            ></textarea>
+          </label>
+          <h2>How would you like your order?</h2>
+          <select name="mode" aria-label="Order type">
+            <option>Pickup</option>
+            <option>Dine-in</option>
+          </select>
+          <label id="location" hidden
+            ><span></span><input name="location" maxlength="200"
+          /></label>
+          <label
+            >Name<input
+              required
+              autocomplete="name"
+              name="customer"
+              maxlength="60"
+              pattern=".*\S.*"
+          /></label>
+          <label
+            >Phone number<input
+              required
+              type="tel"
+              autocomplete="tel-national"
+              name="phone"
+              inputmode="numeric"
+              pattern="[6-9][0-9]{9}"
+              placeholder="10-digit Indian mobile number"
+          /></label>
+          <p id="fee"></p>
+          <footer><button id="checkout"></button></footer>
+        </form>
+      </section>
+      <section id="payment" hidden>
+        <button id="edit">← Edit cart</button>
+        <h1>Checkout</h1>
+        <div class="bill">
+          <small>Wht D Fork · Nangloi</small>
+          <h2 id="total"></h2>
+          <p id="summary"></p>
+        </div>
+        <form id="pay">
+          <label
+            >Payment method<select name="method">
+              <option>Pay in person</option>
+            </select></label
+          >
+          <div id="upi" hidden>
+            <p>
+              Pay the exact total to Wht D Fork. Check the recipient in your app
+              before paying.
+            </p>
+            <img id="qr" alt="Restaurant UPI payment QR" hidden />
+            <a id="launch" hidden>Open UPI app ↗</a>
+            <label
+              >UPI reference (UTR)<input
+                name="utr"
+                inputmode="numeric"
+                pattern="[0-9]{12}"
+                placeholder="12-digit reference"
+            /></label>
+            <small>Payment is pending until verified by the restaurant.</small>
+          </div>
+          <p id="hint" role="status"></p>
+          <footer><button id="submit"></button></footer>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

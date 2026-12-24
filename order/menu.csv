@@ -1,0 +1,197 @@
+Menu ID,Category,Item Name,Price (₹)
+MENU-001,Veg Momos,"Steamed Veg Momos
+(6 Pcs)",89
+MENU-002,Veg Momos,"Fried Veg Momos
+(6 Pcs)",119
+MENU-003,Veg Momos,"Kurkure Veg Momos
+(6 Pcs)",139
+MENU-004,Veg Momos,"Peri Peri Veg Momos
+(6 Pcs)",139
+MENU-005,Veg Momos,"Tandoori Veg Momos
+(6 Pcs)",149
+MENU-006,Veg Momos,"Afghani Veg Momos
+(6 Pcs)",159
+MENU-007,Veg Momos,"Baked Cheese Veg Momos
+(6 Pcs)",159
+MENU-008,Paneer Momos,"Steamed Paneer Momos
+(6 Pcs)",119
+MENU-009,Paneer Momos,"Fried Paneer Momos
+(6 Pcs)",139
+MENU-010,Paneer Momos,"Kurkure Paneer Momos
+(6 Pcs)",159
+MENU-011,Paneer Momos,"Peri Peri Paneer Momos
+(6 Pcs)",159
+MENU-012,Paneer Momos,"Tandoori Paneer Momos
+(6 Pcs)",169
+MENU-013,Paneer Momos,"Afghani Paneer Momos
+(6 Pcs)",179
+MENU-014,Paneer Momos,Baked Cheese Paneer Momos (6 Pcs),179
+MENU-015,momo platter ,Momos Platter,209
+MENU-016,Pasta,Alfredo Pasta,229
+MENU-017,Pasta,Arrabbiata Pasta,219
+MENU-018,Pasta,Pink Sauce Pasta,239
+MENU-019,Pasta,Baked Cheese Pasta,269
+MENU-020,French Fries,Classic French Fries,99
+MENU-021,French Fries,Peri Peri French Fries,119
+MENU-022,French Fries,Tandoori French Fries,129
+MENU-023,French Fries,Cheese French Fries,149
+MENU-024,French Fries,Baked Cheese French Fries,169
+MENU-025,Cheese Balls,Classic Cheese Balls (6 Pcs),149
+MENU-026,Cheese Balls,Spicy Cheese Balls (6 Pcs),159
+MENU-027,starter ,Chilly Potato,119
+MENU-028,Cheese Balls,Cheese Balls with Dip (6 Pcs),169
+MENU-029,POCKET pizza ,,59
+MENU-030,Pizza - Small ,Margherita,129
+MENU-031,Pizza - Medium ,Margherita,179
+MENU-032,Pizza - Large ,Margherita,349
+MENU-033,Pizza Cheese Burst-Medium,Double Cheese Burst Margherita,299
+MENU-034,Pizza - Small ,Golden Corn,149
+MENU-035,Pizza - Medium ,Golden Corn,199
+MENU-036,Pizza - Large ,Golden Corn,329
+MENU-037,Pizza - Small ,Onion,149
+MENU-038,Pizza - Medium ,Onion,199
+MENU-039,Pizza - Large ,Onion,329
+MENU-040,Pizza - Small,Capsicum,149
+MENU-041,Pizza - Medium ,Capsicum,199
+MENU-042,Pizza - Large ,Capsicum,329
+MENU-043,Pizza - Small ,Mushroom,169
+MENU-044,Pizza - Medium ,Mushroom,229
+MENU-045,Pizza - Large ,Mushroom,369
+MENU-046,Pizza - Small ,Fresh Farm,179
+MENU-047,Pizza - Medium ,Fresh Farm,239
+MENU-048,Pizza - Large ,Fresh Farm,389
+MENU-049,Pizza Cheese Burst-Medium,Fresh Farm Cheese Burst,449
+MENU-050,Pizza - Small ,Garden Green,179
+MENU-051,Pizza - Medium ,Garden Green,239
+MENU-052,Pizza - Large ,Garden Green,389
+MENU-053,Pizza - Small ,Veggie Paradise,189
+MENU-054,Pizza - Medium ,Veggie Paradise,249
+MENU-055,Pizza - Large ,Veggie Paradise,399
+MENU-056,Pizza Cheese Burst-Medium,Veggie Paradise Cheese Burst,409
+MENU-057,Pizza - Small ,Paneer Tikka,199
+MENU-058,Pizza - Medium ,Paneer Tikka,259
+MENU-059,Pizza - Large ,Paneer Tikka,429
+MENU-060,Pizza - Small ,Tandoori Paneer,209
+MENU-061,Pizza - Medium ,Tandoori Paneer,269
+MENU-062,Pizza - Large ,Tandoori Paneer,439
+MENU-063,Pizza Cheese Burst-Medium,Tandoori Paneer Cheese Burst,499
+MENU-064,Pizza - Small ,Peri Peri Paneer,209
+MENU-065,Pizza - Medium ,Peri Peri Paneer,269
+MENU-066,Pizza - Large ,Peri Peri Paneer,439
+MENU-067,Pizza - Small ,BBQ Paneer,219
+MENU-068,Pizza - Medium ,BBQ Paneer,279
+MENU-069,Pizza - Large ,BBQ Paneer,449
+MENU-070,Pizza - Small ,Momos Pizza,199
+MENU-071,Pizza - Medium ,Momos Pizza,269
+MENU-072,Pizza - Large ,Momos Pizza,439
+MENU-073,Pizza - Small ,Chatpata Pizza,189
+MENU-074,Pizza - Medium ,Chatpata Pizza,249
+MENU-075,Pizza - Large ,Chatpata Pizza,399
+MENU-076,Pizza - Small ,Achari Pizza,189
+MENU-077,Pizza - Medium ,Achari Pizza,249
+MENU-078,Pizza - Large ,Achari Pizza,399
+MENU-079,Pizza-Medium Crown,Crown Pizza,200
+MENU-080,Pizza-Large Crown,Crown Pizza,299
+MENU-081,Pizza-Small crown ,Crown Pizza,449
+MENU-082,Extra Cheese,"Small (60/-), Med (90/-), Large (120/-)",
+MENU-083,Extra Toppings,"Additional Toppings (Capsicum, Onion, Corn, Cherry Tomato)",30
+MENU-084,Sandwich,Coleslaw Sandwich,109
+MENU-085,Sanwich,Exotic Paneer Sandwich,149
+MENU-086,Sandwich,Bombay Masala Sandwich,119
+MENU-087,Sandwich,Veg Grilled Sandwich,129
+MENU-088,Sandwich,Veg Cheese Grilled Sandwich,149
+MENU-089,Sandwich,Corn Cheese Sandwich,149
+MENU-090,Sandwich,Veg Club Sandwich,179
+MENU-091,Sandwich,Spinach Corn Sandwich,159
+MENU-092,Burger,Aloo Tikki Burger,99
+MENU-093,Burger,Paneer Burger,129
+MENU-094,Burger,Veggie Burger,129
+MENU-095,Burger,Cheese Burger,119
+MENU-096,Burger,Corn Cheese Burger,139
+MENU-097,Burger,Exotic Veg Burger,169
+MENU-098,Burger,Tandoori Paneer Burger,159
+MENU-099,Burger,Peri Peri Paneer Burger,189
+MENU-100,Coffee,Cold Coffee Classic,139
+MENU-101,Coffee,Café Frappe,149
+MENU-102,Coffee,Caramel Coffee Crunch,169
+MENU-103,Coffee,Cold Coffee with Ice Cream,199
+MENU-104,coffee,Mocha,99
+MENU-105,coffee,Cappuccino,89
+MENU-106,Shakes,Mango Mastani Shake,149
+MENU-107,Shakes,Chocolate Overload Shake,149
+MENU-108,Shakes,Brownie Shake,179
+MENU-109,Shakes,Oreo Madness Shake,149
+MENU-110,Shakes,KitKat Crush Shake,159
+MENU-111,Shakes,Nutella Love Shake,169
+MENU-112,Shakes,Strawberry Bliss Shake,139
+MENU-113,Shakes,Blueberry Burst Shake,149
+MENU-114,Mexican magic bowl,,99
+MENU-115,Shakes,Vanilla Dream Shake,129
+MENU-116,Momo Combos,Veg Momos + Cold Drink + Fries,149
+MENU-117,Momo Combos,Paneer Momos + Fries + Cold Drink,199
+MENU-118,Momo Combos,Tandoori Momos + Cold Coffee + Fries,229
+MENU-119,Momo Combos,Baked Cheese Momos + Chocolate Shake + Fries,259
+MENU-120,Momo Combos,Veg Kurkure Momos + Cold Coffee + Fries,269
+MENU-121,Momo Combos,Afghani Momos + Fries + Cold Drink,269
+MENU-122,Pizza Combos,Mrg. Regular Pizza + Cold Drink + Fries,199
+MENU-123,Pizza Combos,Veg Para Small + Fries + Cold Drink,269
+MENU-124,Pizza Combos,Med. Marg. Pizza + Cold Coffee,329
+MENU-125,Pizza Combos,Med. Marg. Pizza + KitKat Shake,349
+MENU-126,Pizza Combos,Oni. Small Pizza + Regular Garlic Bread + Cold Drink,279
+MENU-127,Pizza Combos,2 Marg. Regular Pizzas + 2 Cold Drinks,279
+MENU-128,Pizza Combos,Large Achari Pizza + Fries + 2 Cold Drinks,549
+MENU-129,Burger Combos,Paneer Burger + Fries + Choc. Brownie + Cold Drink,299
+MENU-130,Burger Combos,Aloo Burger + Fries + Cold Drink,179
+MENU-131,Burger Combos,Veggie Burger + Cold Coffee,199
+MENU-132,Burger Combos,Paneer Burger + Choc. Shake,249
+MENU-133,Burger Combos,Cheese Burger + Peri Peri Fries + Cold Drink,269
+MENU-134,Sandwich Combos,Veg. Gril. Sandwich + Cold Drink,169
+MENU-135,Sandwich Combos,Veg. Gril. Sandwich + Fries + Cold Drink,249
+MENU-136,Sandwich Combos,Veg Club Sandwich + Cold Coffee,299
+MENU-137,Sandwich Combos,Corn Cheese Sandwich + Naut. Shake,299
+MENU-138,Pasta Combos,Arbe. Pasta + Garlic Bread + Cold Drink,299
+MENU-139,Pasta Combos,Alfredo Pasta + Cold Coffee,309
+MENU-140,Pasta Combos,Pink Sauce Pasta + Fries + Cold Drink,349
+MENU-141,Pasta Combos,Baked Cheese Pasta + Oreo Shake,379
+MENU-142,Wht d Fork Special Combos,Student Combo - Burger + Fries + Cold Drink,189
+MENU-143,Wht d Fork Special Combos,Sandwich + Fries + Cold Coffee,259
+MENU-144,Wht d Fork Special Combos,Cheese Lover Combo - Baked Cheese Momos + Cheese Fries + Cold Coffee,399
+MENU-145,Party Combo,2 Med. Cap/Oni. Pizzas + 2 Aloo Burgers + 1 Fries + 2 Cold Drinks,799
+MENU-146,Family Combo,2 Med. Golden Corn/Marg. Pizzas + 2 Veg Momos + 2 Fries + 4 Cold Drinks,"1,099"
+MENU-147,Mega Combo,Med. Marg. Pizza + Paneer Burger + Veg Steam Momos + Fries + Vanilla Shake,699
+MENU-148,Ice Cream,Vanilla Ice Cream Scoop,79
+MENU-149,Ice Cream ,Chocolate Ice Cream Scoop,69
+MENU-150,Ice Cream ,Strawberry Ice Cream Scoop,69
+MENU-151,Ice Cream ,Butterscotch Ice Cream Scoop,69
+MENU-152,Garlic Bread,Classic Garlic Bread,89
+MENU-153,Garlic Bread,Stuffed Garlic Bread,149
+MENU-154,Garlic Bread,Jalapeno & Cheese Garlic Bread,159
+MENU-155,Garlic Bread,Tandoori Paneer Garlic Bread,189
+MENU-156,Garlic Bread,Veggie Loaded Garlic Bread,189
+MENU-157,Garlic Bread,Mushroom Garlic Bread,169
+MENU-158,Garlic Bread,Spicy Corn Garlic Bread,159
+MENU-159,,Cheese Dip,20
+MENU-160,HotCoffee,Classic Cappuccino,89
+MENU-161,HotCoffee,Café Latte,99
+MENU-162,HotCoffee,Hazelnut Hot Coffee,119
+MENU-163,HotCoffee,Mocha Coffee,129
+MENU-164,Kulfi,Malai Kulfi,59
+MENU-165,Kulfi,Pista Kulfi,69
+MENU-166,Kulfi,Mango Kulfi,69
+MENU-167,Kulfi,Kesar Pista Kulfi,79
+MENU-168,Kulfi,Chocolate Kulfi,79
+MENU-169,Brownie,Hot Chocolate Brownie,89
+MENU-170,Brownie,Brownie with Vanilla Ice Cream,109
+MENU-171,Brownie,Brownie with Chocolate Ice Cream,119
+MENU-172,Nachos,Salsa Nachos,149
+MENU-173,Nachos,Classic Nachos,89
+MENU-174,Nachos,Baked Nachos,149
+MENU-175,,Cheese Dip,₹20
+MENU-176,tanduri chai,tanduri adrak kulhad chai,₹20
+MENU-177,,tanduri masala kulhad chai,₹25
+MENU-178,,tanduri chocolate kulhad chai,₹30
+MENU-179,,tanduri malai overloaded chai,₹35
+MENU-180,koolhad pizza,classic cheese koolhad pizza,₹59
+MENU-181,,veggie koolhad pizza,₹69
+MENU-182,,paneer tikka koolhad pizza,₹79
+MENU-183,,tanduri adrak kulhad chai+ classic cheese koolhad pizza combo,₹79

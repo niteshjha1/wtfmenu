@@ -1,0 +1,46 @@
+from playwright.sync_api import sync_playwright
+from urllib.parse import unquote
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+import threading
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*a): pass
+server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url='http://127.0.0.1:%s/order.html'%server.server_port
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ for width in [360,1280,320]:
+  t=b.new_page(viewport={'width':width,'height':780});t.set_default_timeout(4000)
+  errors=[];t.on('pageerror',lambda e: errors.append(str(e)))
+  if width==1280:t.route('https://docs.google.com/**',lambda r:r.fulfill(path='order/menu.csv',headers={'Access-Control-Allow-Origin':'*'}))
+  else:t.route('https://docs.google.com/**',lambda r:r.abort())
+  if width==320:
+   t.route('**/order/settings.js',lambda r:r.fulfill(content_type='application/javascript',body="export const settings={upi:'demo@example',qr:'images/logo.png',delivery:true,deliveryFee:20,endpoint:'/test'}"))
+   t.route('**/test',lambda r:r.fulfill(json={'orderId':'TEST'}))
+  t.route('https://wa.me/**',lambda r:r.fulfill(body='test'))
+  t.goto(url)
+  t.wait_for_selector('article')
+  print(width,t.inner_text('#status'),errors)
+  assert t.locator('article').count()==184
+  assert t.evaluate('document.documentElement.scrollWidth')<=width
+  if width==360: assert 'Saved menu' in t.inner_text('#status')
+  t.get_by_role('button',name='Add Steamed Veg Momos').click()
+  t.reload()
+  t.fill('#search','tandoori veg momos')
+  t.get_by_role('button',name='Add Tandoori Veg Momos').click()
+  assert '238' in t.inner_text('#review')
+  t.click('#review')
+  t.click('#checkout');assert t.is_visible('#cart')
+  t.fill('[name=customer]','Test');t.fill('[name=phone]','9876543210')
+  if width==320:
+   t.select_option('[name=mode]','Delivery');t.fill('[name=location]','Example')
+  t.click('#checkout')
+  if width==320:
+   t.select_option('[name=method]','UPI');assert '258.00' in t.get_attribute('#launch','href')
+   t.click('#submit');assert t.is_visible('#qr')
+   t.fill('[name=utr]','123456789012');t.click('#submit');t.get_by_text('Order received').wait_for()
+  else:
+   assert t.locator('[name=method] option').count()==1
+   t.click('#submit');t.wait_for_url('https://wa.me/**');assert 'Total ₹238' in unquote(t.url)
+  assert not errors,errors
+ b.close()

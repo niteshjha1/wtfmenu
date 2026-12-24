@@ -1,0 +1,266 @@
+:root {
+  --wine: #970f20;
+  --paper: #fffaf2;
+  --line: #e6d9c9;
+  color: #2b1d17;
+  background: var(--paper);
+  font:
+    16px/1.45 system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: auto;
+  max-width: 980px;
+  padding: 0 18px 125px;
+}
+header,
+header a,
+article,
+.quantity,
+footer button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  padding: 18px 0;
+}
+a {
+  text-decoration: none;
+  color: var(--wine);
+}
+header a,
+h1,
+h2,
+.bill strong {
+  font:
+    bold 30px Georgia,
+    serif;
+  color: #710a16;
+  letter-spacing: -0.7px;
+}
+header img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  margin-right: 9px;
+}
+header span {
+  font-size: 14px;
+  color: #226536;
+  font-weight: 700;
+}
+.tools {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding: 10px 0 0;
+  z-index: 1;
+}
+input,
+textarea,
+select,
+button,
+#launch {
+  font: inherit;
+  border: 1px solid #c9b9ac;
+  background: #fff;
+  border-radius: 13px;
+  width: 100%;
+  padding: 13px;
+  color: inherit;
+}
+button,
+#launch {
+  cursor: pointer;
+  width: auto;
+  font-weight: 700;
+  color: var(--wine);
+  min-height: 44px;
+}
+button:hover {
+  background: #ffeadc;
+}
+nav {
+  display: flex;
+  overflow: auto;
+  gap: 8px;
+  padding: 12px 0;
+  scrollbar-width: thin;
+}
+nav button {
+  white-space: nowrap;
+  border-radius: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+nav [aria-pressed="true"],
+footer button,
+#launch {
+  background: var(--wine);
+  color: white;
+  border: none;
+}
+footer button:hover,
+#launch:hover {
+  background: #730917;
+}
+small {
+  display: block;
+  color: #705c50;
+  margin: 6px 0;
+}
+h1 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+h2 {
+  font-size: 25px;
+  margin: 22px 0 8px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  column-gap: 32px;
+}
+article {
+  border-top: 1px solid var(--line);
+  gap: 10px;
+  padding: 16px 0;
+  min-width: 0;
+}
+article div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+article img {
+  width: 39%;
+  max-width: 167px;
+  aspect-ratio: 1.13;
+  object-fit: cover;
+  border-radius: 18px;
+}
+article strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.25;
+}
+article strong:before {
+  content: "●";
+  display: inline-block;
+  color: green;
+  border: 1px solid;
+  font-size: 11px;
+  line-height: 13px;
+  text-align: center;
+  width: 13px;
+  margin-right: 6px;
+  vertical-align: 2px;
+}
+b {
+  display: block;
+  margin: 6px 0;
+  color: #800f1c;
+  font-size: 18px;
+}
+.quantity {
+  width: 126px;
+  border: 1px solid var(--wine);
+  border-radius: 11px;
+  background: white;
+  font-weight: bold;
+}
+.quantity button {
+  border: none;
+  background: none;
+  min-width: 44px;
+  padding: 5px;
+  font-size: 20px;
+}
+.quantity button:only-child {
+  width: 100%;
+  background: var(--wine);
+  color: white;
+  border-radius: 9px;
+  font-size: 16px;
+}
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--paper);
+  padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 20px #6b331414;
+  z-index: 2;
+}
+footer button,
+#launch {
+  display: block;
+  margin: auto;
+  width: min(100%, 570px);
+  padding: 17px;
+  text-align: center;
+  font-size: 17px;
+}
+#cart,
+#payment {
+  max-width: 570px;
+  margin: auto;
+}
+.back,
+#edit {
+  background: none;
+  border: none;
+  padding: 6px 0;
+}
+label {
+  display: block;
+  font-weight: 650;
+  margin: 18px 0;
+}
+label input,
+textarea,
+select {
+  margin-top: 7px;
+  font-weight: 400;
+}
+.bill {
+  background: #f8ebdf;
+  text-align: center;
+  padding: 18px;
+  border-radius: 20px;
+}
+.bill h2 {
+  font-size: 42px;
+  margin: 4px;
+}
+.bill p {
+  margin: 0;
+  white-space: pre-line;
+}
+#qr {
+  width: min(100%, 290px);
+  display: block;
+  margin: 12px auto;
+}
+#hint {
+  color: #684e42;
+}
+@media (max-width: 390px) {
+  header a {
+    font-size: 24px;
+  }
+  header img {
+    width: 36px;
+  }
+  header span {
+    font-size: 12px;
+  }
+}
