@@ -2,7 +2,7 @@
 
 Serve the repository root over HTTPS or localhost. Open /order.html. Menu and home link to this page. No build step.
 
-The page reads the public Google Sheet as CSV on each visit. Keep Menu ID values unique and stable. The fallback menu.csv is a snapshot of that export. Replace it when prices change. Check the source sheet's Crown Pizza prices (MENU-079 through 081) before launch. The site preserves the listed prices. The photos are illustrative category images from the restaurant site.
+The page reads the public Google Sheet as CSV on each visit. Keep Menu ID values unique and stable. The fallback menu.csv is a snapshot of that export. Replace it when prices change. Check the source sheet's Crown Pizza prices (MENU-079 through 081) before launch. The site preserves the listed prices. Section artwork is illustrative and generated for this menu. Fonts and licenses are in order/fonts.
 
 ## Receiving orders
 

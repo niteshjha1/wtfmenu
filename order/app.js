@@ -14,20 +14,45 @@ let items = [],
 try {
   basket = JSON.parse(localStorage.getItem(key)) || {};
 } catch {}
-const photos = [
-  [/cold coffee|coffee.*cold/i, "cold-coffee"],
-  [/steamed.*momo/i, "steamed-paneer-momos"],
-  [/momo/i, "kurkure-fried-momos"],
-  [/margherita/i, "margherita"],
-  [/pizza.*tandoori paneer/i, "tandoori-paneer"],
-  [/pizza/i, "veggie-delight"],
-  [/burger.*cheese/i, "cheese-melt-burger"],
-  [/burger/i, "crispy-veg-burger"],
-  [/sandwich/i, "grilled-cheese-sandwich"],
-  [/fries/i, "peri-peri-fries"],
-  [/pasta/i, "white-sauce-pasta"],
-  [/cold coffee/i, "cold-coffee"],
+// Each photograph appears once, alongside the section it illustrates.
+const spreads = [
+  [
+    "Momos",
+    /momo/i,
+    "green",
+    { "Veg Momos": 0, "Paneer Momos": 1, "momo platter": 2 },
+  ],
+  [
+    "Pizzas",
+    /pizza|extra/i,
+    "red",
+    { "Pizza - Small": 4, "Pizza - Medium": 5, "Pizza - Large": 6 },
+  ],
+  [
+    "Sides",
+    /fries|balls|starter|nachos|bowl|dips/i,
+    "green",
+    { "French Fries": 3, Nachos: 11 },
+  ],
+  ["Pasta & breads", /pasta|garlic/i, "red", { Pasta: 8, "Garlic Bread": 7 }],
+  [
+    "Burgers & sandwiches",
+    /burger|sandwich/i,
+    "green",
+    { Burger: 10, Sandwich: 9 },
+  ],
+  ["Combos", /combo/i, "red", {}],
+  ["Drinks", /coffee|shakes|chai/i, "green", { Shakes: 12, "Hot Coffee": 13 }],
+  ["Desserts", /kulfi|cream|brownie/i, "red", { Kulfi: 14, Brownie: 15 }],
+  ["More", /.*/, "green", {}],
 ];
+function spread(section) {
+  return spreads.find(
+    ([, match]) =>
+      match.test(section) &&
+      (!/combo/i.test(section) || match.source === "combo"),
+  );
+}
 function el(tag, text, cls) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
@@ -69,17 +94,8 @@ function product(item, cart = false) {
     controls = el("div", null, "quantity");
   const amount = el("b");
   if (cart) info.append(el("small", category));
-  info.append(el("strong", name), amount, controls);
+  info.append(el("strong", name.replace(/(\d+) pcs/gi, "$1\u00a0pcs")), amount, controls);
   article.append(info);
-  const photo = photos.find(([re]) => re.test(category + " " + name));
-  if (photo && !cart) {
-    const img = el("img");
-    img.alt = "";
-    img.loading = "lazy";
-    img.src = "order/photos/" + photo[1] + ".webp";
-    img.onerror = () => img.remove();
-    article.append(img);
-  }
   function draw() {
     const n = basket[id] || 0;
     amount.textContent = money(price * (cart ? n : 1));
@@ -94,7 +110,7 @@ function product(item, cart = false) {
         if (!chosen().length) show("browse");
       } else draw();
     }
-    const add = button(n ? "＋" : "ADD ＋", "Add " + name, () => change(1));
+    const add = button(n ? "＋" : "Add +", "Add " + name, () => change(1));
     add.disabled = n === 99;
     controls.replaceChildren();
     if (n)
@@ -113,7 +129,7 @@ function render() {
   root.replaceChildren();
   const groups = new Map();
   for (const i of items) {
-    if (category !== "All" && category !== i.category) continue;
+    if (category !== "All" && category !== spread(i.category)[0]) continue;
     if (
       !q
         .split(/\s+/)
@@ -125,9 +141,29 @@ function render() {
     if (!groups.has(i.category)) {
       const grid = el("div", null, "grid");
       groups.set(i.category, grid);
-      root.append(el("h2", i.category), grid);
     }
     groups.get(i.category).append(product(i));
+  }
+  for (const [title, , tone, pictures] of spreads) {
+    const page = el("section", null, "spread " + tone);
+    const columns = el("div", null, "columns");
+    for (const [label, grid] of groups) {
+      if (spread(label)[0] !== title) continue;
+      const section = el("div", null, "chapter");
+      if (!q && Object.hasOwn(pictures, label)) {
+        const food = el("div", null, "food");
+        const n = pictures[label];
+        food.style.backgroundPosition =
+          ((n % 4) * 100) / 3 + "% " + (Math.floor(n / 4) * 100) / 3 + "%";
+        section.append(food);
+      }
+      section.append(el("h3", label), grid);
+      columns.append(section);
+    }
+    if (columns.childElementCount) {
+      page.append(el("h2", title), columns);
+      root.append(page);
+    }
   }
   if (!groups.size)
     root.append(el("p", "No dishes found. Try another name or choose All."));
@@ -170,9 +206,15 @@ async function load() {
   $("status").textContent =
     (cached ? "Saved menu · Confirm prices with staff. " : "") +
     items.length +
-    " choices · Photos are illustrative";
-  for (const c of new Set(["All", ...items.map((i) => i.category)])) {
+    " choices";
+  for (const c of new Set([
+    "All",
+    ...spreads
+      .map(([name]) => name)
+      .filter((name) => items.some((i) => spread(i.category)[0] === name)),
+  ])) {
     const btn = button(c, c, () => {
+      $("search").value = "";
       filter(c);
       btn.scrollIntoView({ block: "nearest", inline: "center" });
     });

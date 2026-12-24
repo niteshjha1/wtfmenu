@@ -1,12 +1,17 @@
-:root {
-  --wine: #970f20;
-  --paper: #fffaf2;
-  --line: #e6d9c9;
-  color: #2b1d17;
-  background: var(--paper);
-  font:
-    16px/1.45 system-ui,
-    sans-serif;
+@font-face {
+  font-family: Menu;
+  src: url(fonts/marcellus-latin-400-normal.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Script;
+  src: url(fonts/lobster-latin-400-normal.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Text;
+  src: url(fonts/bodoni-moda-latin-400-normal.woff2);
+  font-display: swap;
 }
 * {
   box-sizing: border-box;
@@ -14,235 +19,276 @@
 [hidden] {
   display: none !important;
 }
+:root {
+  color: #fff3dc;
+  background: #102d24;
+  font:
+    16px/1.4 Georgia,
+    serif;
+  --gold: #ffda92;
+  --rule: #f2dec296;
+}
 body {
-  margin: auto;
-  max-width: 980px;
-  padding: 0 18px 125px;
+  margin: 0 auto;
+  max-width: 1100px;
+  padding-bottom: 110px;
 }
 header,
 header a,
-article,
+nav,
 .quantity,
-footer button {
+article > div {
   display: flex;
   align-items: center;
-  justify-content: space-between;
 }
 header {
-  padding: 18px 0;
+  justify-content: space-between;
+  padding: 12px 5%;
 }
-a {
+header a {
+  font: 29px Script;
+  color: inherit;
   text-decoration: none;
-  color: var(--wine);
-}
-header a,
-h1,
-h2,
-.bill strong {
-  font:
-    bold 30px Georgia,
-    serif;
-  color: #710a16;
-  letter-spacing: -0.7px;
+  gap: 10px;
 }
 header img {
-  width: 46px;
-  height: 46px;
+  clip-path: circle(43%);
+  width: 48px;
+  height: 48px;
   object-fit: contain;
-  margin-right: 9px;
+}
+header span,
+.credit,
+small {
+  font:
+    12px/1.5 system-ui,
+    sans-serif;
+  letter-spacing: 0.04em;
 }
 header span {
-  font-size: 14px;
-  color: #226536;
-  font-weight: 700;
+  text-transform: uppercase;
+  color: #b1e6af;
 }
 .tools {
   position: sticky;
   top: 0;
-  background: var(--paper);
-  padding: 10px 0 0;
-  z-index: 1;
+  z-index: 3;
+  background: #102d24;
+  padding: 4px 5% 0;
 }
 input,
 textarea,
 select,
 button,
 #launch {
-  font: inherit;
-  border: 1px solid #c9b9ac;
-  background: #fff;
-  border-radius: 13px;
-  width: 100%;
-  padding: 13px;
+  font:
+    16px system-ui,
+    sans-serif;
   color: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #082219;
+  padding: 12px;
+  width: 100%;
 }
 button,
 #launch {
   cursor: pointer;
   width: auto;
-  font-weight: 700;
-  color: var(--wine);
   min-height: 44px;
 }
 button:hover {
-  background: #ffeadc;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+input::placeholder,
+textarea::placeholder {
+  color: #ebdfcbc9;
 }
 nav {
-  display: flex;
+  gap: 24px;
   overflow: auto;
-  gap: 8px;
-  padding: 12px 0;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  border-bottom: 1px solid #ffffff36;
 }
-nav button {
+nav button,
+.back,
+#edit {
+  background: transparent;
   white-space: nowrap;
-  border-radius: 40px;
-  padding: 8px 16px;
-  font-size: 14px;
+  border: 0;
+  border-radius: 0;
+  font: 17px Menu;
+  padding: 12px 0;
 }
-nav [aria-pressed="true"],
-footer button,
-#launch {
-  background: var(--wine);
-  color: white;
-  border: none;
+nav [aria-pressed="true"] {
+  color: var(--gold);
+  box-shadow: inset 0 -2px var(--gold);
 }
-footer button:hover,
-#launch:hover {
-  background: #730917;
-}
-small {
+#status,
+.credit {
   display: block;
-  color: #705c50;
-  margin: 6px 0;
+  text-align: center;
+  padding: 8px;
+  color: #eddfca;
 }
-h1 {
-  font-size: 36px;
-  margin: 12px 0;
+.credit {
+  padding-top: 32px;
 }
-h2 {
-  font-size: 25px;
-  margin: 22px 0 8px;
+.spread {
+  background:
+    linear-gradient(
+      162deg,
+      transparent 35%,
+      #0002 35% 51%,
+      transparent 51% 76%,
+      #0002 76% 88%,
+      transparent 88%
+    ),
+    linear-gradient(var(--top), var(--end));
+  padding: 28px 5% 44px;
+}
+.green {
+  --top: #102d24;
+  --end: #024b32;
+}
+.red {
+  --top: #690e09;
+  --end: #b61b12;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 6%;
+  align-items: start;
+}
+h1,
+.spread h2 {
+  width: fit-content;
+  margin: 0 auto 20px;
+  padding: 0 12px 6px;
+  border-bottom: 1px solid var(--rule);
+  font: clamp(26px, 4vw, 40px)/1.1 Menu;
+  text-align: center;
+  text-transform: uppercase;
+}
+h3 {
+  font: 27px Script;
+  margin: 0 0 12px 10px;
+  text-transform: capitalize;
+}
+.food {
+  background: url(food.webp) no-repeat;
+  background-size: 400% 400%;
+  width: min(80%, 285px);
+  aspect-ratio: 1;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 10px 8px #0003);
 }
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-  column-gap: 32px;
+  border-left: 1px solid var(--rule);
+  padding-left: 12px;
 }
-article {
-  border-top: 1px solid var(--line);
+article > div {
   gap: 10px;
-  padding: 16px 0;
-  min-width: 0;
+  padding: 5px 0;
+  min-height: 55px;
 }
-article div {
-  min-width: 0;
+strong {
+  font:
+    560 16px/1.35 Text,
+    Georgia,
+    serif;
   overflow-wrap: anywhere;
-}
-article img {
-  width: 39%;
-  max-width: 167px;
-  aspect-ratio: 1.13;
-  object-fit: cover;
-  border-radius: 18px;
-}
-article strong {
-  display: block;
-  font-size: 18px;
-  line-height: 1.25;
-}
-article strong:before {
-  content: "●";
-  display: inline-block;
-  color: green;
-  border: 1px solid;
-  font-size: 11px;
-  line-height: 13px;
-  text-align: center;
-  width: 13px;
-  margin-right: 6px;
-  vertical-align: 2px;
+  flex: 1;
 }
 b {
-  display: block;
-  margin: 6px 0;
-  color: #800f1c;
-  font-size: 18px;
+  background: #0005;
+  font: 16px Georgia;
+  padding: 5px 6px;
+  min-width: 50px;
+  text-align: center;
 }
 .quantity {
-  width: 126px;
-  border: 1px solid var(--wine);
-  border-radius: 11px;
-  background: white;
-  font-weight: bold;
+  justify-content: space-between;
+  min-width: 69px;
 }
 .quantity button {
-  border: none;
-  background: none;
-  min-width: 44px;
-  padding: 5px;
-  font-size: 20px;
+  font: bold 15px Georgia;
+  color: var(--gold);
+  background: transparent;
+  padding: 4px;
+  min-width: 38px;
 }
 .quantity button:only-child {
   width: 100%;
-  background: var(--wine);
-  color: white;
-  border-radius: 9px;
-  font-size: 16px;
+}
+.quantity span {
+  padding: 0 5px;
 }
 footer {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: var(--paper);
-  padding: 12px 16px max(16px, env(safe-area-inset-bottom));
-  box-shadow: 0 -4px 20px #6b331414;
-  z-index: 2;
+  z-index: 4;
+  padding: 12px 5% max(14px, env(safe-area-inset-bottom));
+  background: #0b241efa;
 }
 footer button,
 #launch {
   display: block;
   margin: auto;
-  width: min(100%, 570px);
-  padding: 17px;
+  width: min(100%, 560px);
+  background: #ffdfa0;
+  color: #391409;
+  border: none;
   text-align: center;
-  font-size: 17px;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 16px;
+  white-space: pre-wrap;
+}
+footer button:hover,
+#launch:hover {
+  background: #fff1cf;
+  color: #391409;
 }
 #cart,
 #payment {
-  max-width: 570px;
+  max-width: 600px;
+  padding: 0 5%;
   margin: auto;
 }
-.back,
-#edit {
-  background: none;
-  border: none;
-  padding: 6px 0;
+#lines article > div {
+  flex-wrap: wrap;
+  border-bottom: 1px solid #fff3;
+  padding: 10px 0;
+}
+#lines small {
+  width: 100%;
+  color: var(--gold);
 }
 label {
   display: block;
-  font-weight: 650;
   margin: 18px 0;
+  font: 18px Menu;
 }
 label input,
 textarea,
 select {
   margin-top: 7px;
-  font-weight: 400;
 }
 .bill {
-  background: #f8ebdf;
   text-align: center;
   padding: 18px;
-  border-radius: 20px;
+  background: #680f09;
 }
 .bill h2 {
-  font-size: 42px;
-  margin: 4px;
+  font: 36px Menu;
+  margin: 8px 0;
 }
 .bill p {
-  margin: 0;
   white-space: pre-line;
 }
 #qr {
@@ -251,16 +297,38 @@ select {
   margin: 12px auto;
 }
 #hint {
-  color: #684e42;
+  font: 15px/1.5 system-ui;
 }
-@media (max-width: 390px) {
-  header a {
-    font-size: 24px;
+@media (max-width: 740px) {
+  .columns {
+    grid-template-columns: 1fr;
   }
-  header img {
-    width: 36px;
+  .spread {
+    padding-top: 21px;
   }
-  header span {
-    font-size: 12px;
+  .food {
+    width: 192px;
+    max-width: 55%;
+    margin: -8px 0 -18px auto;
+  }
+  .chapter:has(.food) h3 {
+    margin-top: -55px;
+    min-height: 55px;
+    width: 42%;
+    display: flex;
+    align-items: end;
+    line-height: 1.04;
+  }
+  .grid {
+    padding-left: 9px;
+  }
+  article > div {
+    gap: 6px;
+  }
+  .quantity {
+    min-width: 60px;
+  }
+  strong {
+    font-size: 15px;
   }
 }

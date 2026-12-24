@@ -22,6 +22,10 @@ with sync_playwright() as p:
   t.wait_for_selector('article')
   print(width,t.inner_text('#status'),errors)
   assert t.locator('article').count()==184
+  assert t.locator(".food").count()==16
+  t.get_by_role("button",name="Desserts",exact=True).click()
+  assert t.locator(".red h2").inner_text().lower()=="desserts"
+  t.get_by_role("button",name="All",exact=True).click()
   assert t.evaluate('document.documentElement.scrollWidth')<=width
   if width==360: assert 'Saved menu' in t.inner_text('#status')
   t.get_by_role('button',name='Add Steamed Veg Momos').click()
